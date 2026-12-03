@@ -1,0 +1,200 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős #600: Consecutive-Interval Near-Quadratic Gaps, Partial Duplication-and-Repair, Weighted Relative Divergence, and Structural Reductions"
+  description: >-
+    Unconditional Lean 4.28.0 / Mathlib v4.28.0 formalization of Erdős Problem #600
+    (Erdős 1987 Problem 11): exact equivalence e(n, r) = F_r(n) + 1, pure finite
+    double-counting partial duplication-and-repair lemma with sharpened constant
+    C_r = 2 + (4 + 8*(r-1)) * choose(r-1, 2), unconditional Ruzsa–Szemerédi upper bound
+    ρ_r(n) → 0 via SimpleGraph.triangle_removal, unconditional Behrend lower bound with
+    explicit constant 4 via ruzsaSzemerediNumberNat_asymptotic_lower_bound, near-quadratic
+    consecutive-interval gaps m^2 * exp(-(4 + ε) * √(log m)) on intervals of length
+    c * x / (log x)^(1 + η) for every fixed r ≥ 2, weighted logarithmic divergence
+    ∑ (log n)^(1 + η) * (e(n, r+1)/e(n, r) - 1) / n = ∞, and two structural reductions
+    (vertex-deletion bound and diameter ≥ 4 / far-pair reduction). Zero external axioms
+    and zero unformalized hypotheses.
+  authors:
+    - "Mack Ianni"
+  responsible_maintainers:
+    - "Mack Ianni"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Partial Duplication-and-Repair, Consecutive-Interval Quadratic Gaps, Weighted Relative Divergence, and Structural Reductions for Erdős #600"
+    authors:
+      - "Mack Ianni"
+    type: "original-proof"
+    location: "RepairLemma.lean, Asymptotics.lean, IntervalTransfer.lean, StructuralReductions.lean, Solution.lean"
+    relationship: "other"
+    note: >-
+      Original unconditional formalization of the finite double-counting partial
+      duplication-and-repair construction, analytic mesh gap transfer, weighted relative
+      divergence, vertex-deletion minimum-degree bound, and far-pair / diameter >= 4
+      structural reduction for every fixed book threshold r >= 2.
+    author_endorsement: "participated"
+  - title: "Some problems on finite and infinite graphs"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Logic and Combinatorics (Arcata, CA, 1985), Contemp. Math. 65 (1987), Problem 11, pp. 226–227"
+    relationship: "formalizes"
+    note: >-
+      Formulates the extremal triangle-multiplicity function e(n, r) and asks whether
+      e(n, r+1) - e(n, r) -> infinity and e(n, r+1)/e(n, r) -> 1 for fixed r >= 2.
+    author_endorsement: "not-contacted"
+  - title: "Triple systems with no six points carrying three triangles"
+    authors:
+      - "Imre Z. Ruzsa"
+      - "Endre Szemerédi"
+    type: "article"
+    location: "Combinatorics (Proc. Fifth Hungarian Colloq., Keszthely, 1976), Vol. II, Colloq. Math. Soc. János Bolyai 18 (1978), 939–945"
+    relationship: "background"
+    note: >-
+      Establishes F_2(n) = o(n^2) and the Behrend lower bound n^2 * exp(-O(sqrt(log n))),
+      formalized unconditionally here from stock Mathlib v4.28.0.
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/600.lean"
+    relationship: "other"
+    note: >-
+      Conjecture statement of Erdős Problem #600 in FormalConjectures; this development
+      proves the threshold equivalence e_eq_sInf_erdos600Prop together with unconditional
+      consecutive-interval near-quadratic lower bounds, weighted relative divergence, and
+      structural reductions.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C35"
+    - "05C30"
+    - "05D10"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed AI-assisted formalization workflow"
+      tool_setup: >-
+        Lean 4.28.0 / Mathlib v4.28.0 with strict module isolation (warningAsError = true,
+        autoImplicit = false), cross-environment Challenge/Solution comparator, transitive
+        axiom audit, and lean4checker --fresh verification.
+  notes: >-
+    See repository-root AI_DISCLOSURE.md for full AI contribution and human
+    oversight disclosure.
+
+status:
+  scope: >-
+    100% unconditional formalization covering all eight declarations in Challenge.lean:
+    e_eq_sInf_erdos600Prop, partial_duplication_repair, density_tendsto_zero,
+    density_behrend_lower_bound, consecutive_interval_gap, weighted_relative_divergence,
+    structural_reduction_vertex_deletion, and structural_reduction_far_pair.
+    Zero external premises, zero sorrys in proof modules, and standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos600Intervals.e_eq_sInf_erdos600Prop"
+      file: "Asymptotics.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600Intervals.partial_duplication_repair"
+      file: "RepairLemma.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600Intervals.density_tendsto_zero"
+      file: "Asymptotics.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600Intervals.density_behrend_lower_bound"
+      file: "Asymptotics.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600Intervals.consecutive_interval_gap"
+      file: "IntervalTransfer.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600Intervals.weighted_relative_divergence"
+      file: "IntervalTransfer.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600Intervals.structural_reduction_vertex_deletion"
+      file: "StructuralReductions.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600Intervals.structural_reduction_far_pair"
+      file: "StructuralReductions.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Formalized over `SimpleGraph (Fin n)` with `IsAdmissible n r G`, `F n r : ℕ`,
+    `e n r : ℕ := F n r + 1`, and `ρ n r : ℝ := (F n r : ℝ) / (n : ℝ)^2`.
+    Matches Erdős (1987) Problem 11 verbatim via `e_eq_sInf_erdos600Prop`. Both the
+    Ruzsa–Szemerédi upper bound and the Behrend lower bound (`C = 4`) are proved
+    unconditionally from stock Mathlib v4.28.0 without external assumptions.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mack Ianni"
+  notes: >-
+    Verified independently with Lean 4.28.0 (-DwarningAsError=true -DautoImplicit=false),
+    cross-environment Challenge/Solution comparator audit, transitive #print axioms check,
+    and lean4checker --fresh Solution. External peer review not yet recorded.
+
+alignment:
+  - source: "Erdős (1987) Problem 11 threshold equivalence: e(n, r) = sInf {k | Erdos600Prop n k r}"
+    declaration: "Erdos600Intervals.e_eq_sInf_erdos600Prop"
+  - source: "Partial duplication-and-repair lemma over powersetCard (m - n)"
+    declaration: "Erdos600Intervals.partial_duplication_repair"
+  - source: "Ruzsa–Szemerédi upper bound: ρ_r(n) → 0 via Triangle Removal Lemma"
+    declaration: "Erdos600Intervals.density_tendsto_zero"
+  - source: "Behrend / Ruzsa–Szemerédi lower bound with explicit exponent constant 4"
+    declaration: "Erdos600Intervals.density_behrend_lower_bound"
+  - source: "Near-quadratic successive gaps on consecutive intervals of length c*x/(log x)^(1+η)"
+    declaration: "Erdos600Intervals.consecutive_interval_gap"
+  - source: "Weighted relative divergence ∑ (log n)^(1+η)*(e(n,r+1)/e(n,r)-1)/n = ∞"
+    declaration: "Erdos600Intervals.weighted_relative_divergence"
+  - source: "Minimum-degree vertex-deletion bound 2*(F_r(n) - F_r(n-1)) <= (r+1)*δ(G)"
+    declaration: "Erdos600Intervals.structural_reduction_vertex_deletion"
+  - source: "Far-pair / diameter >= 4 structural reduction 2*F_r(n) <= n*(e(n,r+1) - e(n,r))"
+    declaration: "Erdos600Intervals.structural_reduction_far_pair"

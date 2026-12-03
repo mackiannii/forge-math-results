@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos600Intervals.e_eq_sInf_erdos600Prop",
+    "Erdos600Intervals.partial_duplication_repair",
+    "Erdos600Intervals.density_tendsto_zero",
+    "Erdos600Intervals.density_behrend_lower_bound",
+    "Erdos600Intervals.consecutive_interval_gap",
+    "Erdos600Intervals.weighted_relative_divergence",
+    "Erdos600Intervals.structural_reduction_vertex_deletion",
+    "Erdos600Intervals.structural_reduction_far_pair"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

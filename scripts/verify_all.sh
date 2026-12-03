@@ -31,7 +31,11 @@ echo "=== 7. Verify Schrijver SDP Critical Supports: schrijver-sdp-critical-supp
 bash "$ROOT/results/schrijver-sdp-critical-support/verify.sh"
 
 echo ""
-echo "=== 8. Verify Independent Formalization: erdos-895-hindman-formalization ==="
+echo "=== 8. Verify Erdős #600 Consecutive Intervals & Structural Reductions: erdos-600-consecutive-intervals ==="
+bash "$ROOT/results/erdos-600-consecutive-intervals/verify.sh"
+
+echo ""
+echo "=== 9. Verify Independent Formalization: erdos-895-hindman-formalization ==="
 bash "$ROOT/results/erdos-895-hindman-formalization/verify.sh"
 
 echo ""
