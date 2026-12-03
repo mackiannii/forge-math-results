@@ -22,7 +22,7 @@ sources:
       - "Mack Ianni"
     type: "original-proof"
     location: "MANUSCRIPT.md, Theorem 2"
-    relationship: "formalizes"
+    relationship: "other"
     note: >-
       Original sharpness construction A10 attaining exact equality 3/5 in Lemma 7.9
       at s = d = 3. The refutation of Conjecture 8.3 is independently attributed to

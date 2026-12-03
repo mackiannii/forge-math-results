@@ -1,0 +1,210 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Extremizer Rigidity, Minimum-Palette Steiner Partition, and Prime Obstruction for Weighted Hitting-Set Adjunction"
+  description: >-
+    Unconditional Lean 4.28.0 / Mathlib v4.28.0 formalization of Theorem 2.2 eq. (4)
+    and Lemma 7.9 of Allagan et al. (arXiv:2612.00371v1), together with the complete
+    instance-wise local-exchange characterization of equality for 2 <= d <= s, the
+    minimum exterior-palette bound |E| >= s + d - 2, the minimum-palette Steiner
+    partition equivalence (d = s and partition of (E choose s-1) into s Steiner systems
+    S(s-2, s-1, 2s-2)), and the arithmetic prime obstruction Nat.Prime s (yielding
+    |E| >= 7 at s = d = 4). Uses zero external hypotheses and standard axioms only.
+  authors:
+    - "Mack Ianni"
+  responsible_maintainers:
+    - "Mack Ianni"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Local-Exchange Rigidity, Minimum-Palette Steiner Partitions, and Prime Obstructions for Lemma 7.9 Extremizers"
+    authors:
+      - "Mack Ianni"
+    type: "original-proof"
+    location: "BranchingBound.lean, Lemma79.lean, MinimumPalette.lean, SteinerConverse.lean, PrimeObstruction.lean, Solution.lean"
+    relationship: "other"
+    note: >-
+      Original unconditional formalization of the charging proof of Lemma 7.9,
+      local-exchange equality IFF criterion, minimum-palette bound s + d - 2,
+      minimum-palette Steiner partition IFF theorem, and prime obstruction Nat.Prime s.
+    author_endorsement: "participated"
+  - title: "Beyond the First Two Choice-Number Thresholds of Complete Bipartite Graphs"
+    authors:
+      - "Julian Allagan"
+      - "Benkam Bobga Jr."
+      - "Kevin Pereyra"
+      - "Fidele F. Ngwane"
+      - "Shanzhen Gao"
+    id: "arXiv:2612.00371v1"
+    type: "article"
+    location: "Theorem 2.2 eq. (4) and Lemma 7.9"
+    relationship: "formalizes"
+    note: >-
+      Defines the hitting-set weight functional W_s(A) and establishes Theorem 2.2 eq. (4)
+      and Lemma 7.9, both proved unconditionally from first principles in this formalization.
+    author_endorsement: "not-contacted"
+  - title: "Problems and results on 3-chromatic hypergraphs and some related questions"
+    authors:
+      - "Paul Erdős"
+      - "László Lovász"
+    type: "article"
+    location: "Infinite and Finite Sets (Colloq. Math. Soc. János Bolyai 10, 1975), 609–627"
+    relationship: "background"
+    note: >-
+      Foundational theory of uniform intersecting hypergraphs and classical Steiner-system
+      divisibility background.
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/the-omega-institute/trureturing/pull/38249"
+    relationship: "independent"
+    note: >-
+      Prior Lean 4 refutation of Allagan et al. Conjecture 8.3 at s = d = 3 via an
+      8-list family attaining ratio 5/8.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C15"
+    - "05C65"
+    - "05B05"
+    - "05D05"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed AI-assisted formalization workflow"
+      tool_setup: >-
+        Lean 4.28.0 / Mathlib v4.28.0 with strict module isolation (warningAsError = true,
+        autoImplicit = false), cross-environment Challenge/Solution comparator, transitive
+        axiom audit, and lean4checker --fresh verification.
+  notes: >-
+    See repository-root AI_DISCLOSURE.md for full AI contribution and human
+    oversight disclosure.
+
+status:
+  scope: >-
+    Self-contained unconditional formalization covering Theorem 2.2 eq. (4)
+    (branching_tree_extension_bound), Lemma 7.9 (lemma79_lower_bound), the exact
+    equality criterion (equality_iff_local_exchange and equality_implies_card_balance),
+    minimum-palette bound (minimum_palette_lower_bound), Steiner-partition IFF
+    classification (minimum_palette_iff_steiner_partition), and prime obstruction
+    (steiner_minimum_palette_forces_prime, composite_palette_strict_lower_bound,
+    equality_palette_ge_7_at_4_4). Zero unformalized premises and zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "ExtremizerRigidity.branching_tree_extension_bound"
+      file: "BranchingBound.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ExtremizerRigidity.lemma79_lower_bound"
+      file: "Lemma79.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ExtremizerRigidity.equality_iff_local_exchange"
+      file: "Lemma79.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ExtremizerRigidity.equality_implies_card_balance"
+      file: "Lemma79.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ExtremizerRigidity.minimum_palette_lower_bound"
+      file: "MinimumPalette.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ExtremizerRigidity.minimum_palette_iff_steiner_partition"
+      file: "SteinerConverse.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ExtremizerRigidity.steiner_minimum_palette_forces_prime"
+      file: "PrimeObstruction.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ExtremizerRigidity.composite_palette_strict_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ExtremizerRigidity.equality_palette_ge_7_at_4_4"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Formalized over arbitrary types `α : Type` with `[DecidableEq α]` on finite
+    `s`-uniform list families `A : Finset (Finset α)`, using real-valued weight
+    `W_s(A)` (matching `allagan-2026-lemma79-sharpness`). All results are proved
+    unconditionally without external theorem hypotheses.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mack Ianni"
+  notes: >-
+    Verified independently with Lean 4.28.0 (-DwarningAsError=true -DautoImplicit=false),
+    cross-environment Challenge/Solution comparator audit, transitive #print axioms check,
+    and lean4checker --fresh Solution. External peer review not yet recorded.
+
+alignment:
+  - source: "Allagan et al. Theorem 2.2 eq. (4): branching-tree extension bound"
+    declaration: "ExtremizerRigidity.branching_tree_extension_bound"
+  - source: "Allagan et al. Lemma 7.9: adjoining-one-list lower bound d / (s + d - 1)"
+    declaration: "ExtremizerRigidity.lemma79_lower_bound"
+  - source: "Theorem 1: exact IFF local-exchange criterion for equality in Lemma 7.9"
+    declaration: "ExtremizerRigidity.equality_iff_local_exchange"
+  - source: "Theorem 1 corollary: cardinality-level balance d * b_k = (s - 1) * h_k"
+    declaration: "ExtremizerRigidity.equality_implies_card_balance"
+  - source: "Theorem 2: minimum exterior-palette lower bound |E| >= s + d - 2"
+    declaration: "ExtremizerRigidity.minimum_palette_lower_bound"
+  - source: "Theorem 3: minimum-palette Steiner-system partition IFF equivalence"
+    declaration: "ExtremizerRigidity.minimum_palette_iff_steiner_partition"
+  - source: "Theorem 4: minimum-palette Steiner system forces Nat.Prime s"
+    declaration: "ExtremizerRigidity.steiner_minimum_palette_forces_prime"
+  - source: "Theorem 4 corollary: composite s requires |E| >= 2s - 1"
+    declaration: "ExtremizerRigidity.composite_palette_strict_lower_bound"
+  - source: "Theorem 4 specialization at s = d = 4: |E| >= 7"
+    declaration: "ExtremizerRigidity.equality_palette_ge_7_at_4_4"

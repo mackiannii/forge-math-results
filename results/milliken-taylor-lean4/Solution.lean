@@ -4,6 +4,7 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Order.Filter.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Combinatorics.Hindman
+public import Mathlib.Topology.Algebra.Semigroup
 public import Mathlib.Order.Filter.Ultrafilter.Basic
 public import Mathlib.Order.Filter.Finite
 public import Mathlib.Data.Finset.Lattice.Fold
@@ -67,7 +68,7 @@ private lemma exists_idempotent_tail_ultrafilter :
       exact ultrafilter_isClosed_basic (tailSetU N)
   have hS_compact : IsCompact S :=
     (isClosed_iInter fun N => ultrafilter_isClosed_basic (tailSetU N)).isCompact
-  have hS_mul : ∀ᵉ (U ∈ S) (V ∈ S), U * V ∈ S := by
+  have hS_mul : ∀ U ∈ S, ∀ V ∈ S, U * V ∈ S := by
     intro U hU V hV
     rw [Set.mem_iInter] at hU hV ⊢
     intro N

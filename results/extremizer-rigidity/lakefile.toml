@@ -1,0 +1,43 @@
+name = "extremizer_rigidity"
+version = "0.1.0"
+defaultTargets = ["Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Defs"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "BranchingBound"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Lemma79"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "MinimumPalette"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "SteinerConverse"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "PrimeObstruction"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Solution"
+leanOptions = { warningAsError = true }

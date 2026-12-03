@@ -23,6 +23,11 @@ Zero custom Lean axioms are introduced (`#print axioms` reports only `[propext, 
 - **First refutation of Conjecture 8.3:** The Omega Institute (`trureturing`, PR #38249, `allagan-et-al-2026-sharp-adjunction.html`) refuted Conjecture 8.3 at `s = d = 3` via an 8-list family attaining ratio `5/8 = 0.625`, leaving the exact optimal constant open.
 - **Unconditional finite-case companion in this repository:** [`../allagan-2026-lemma79-sharpness/`](../allagan-2026-lemma79-sharpness/) (unconditional `3/5` at `s = d = 3` via `A10`). Additional unconditional companions (infinite geometric `4/7` extremizers and extremizer rigidity / Lemma 7.9) are being verified for separate release.
 
+## Manuscript & Structural Companion
+
+- Full LaTeX manuscript: [`manuscript.tex`](manuscript.tex) (proving universal attainment, divisibility, typicality, and structural consequences).
+- Structural companion notes & exact verification scripts: [`structure/README.md`](structure/README.md) (universal palette lower bounds $N \ge s - 2 + \lceil 2\sqrt{s-1} \rceil$ and $N \ge s + d$ outside the minimum-palette Steiner model, exact `N(5,3) = 9` with Small Witt design $S(4,5,11)$ uniqueness, `N(4,4) \ge 10` reduction, exact width-4 two-half spectrum, projective-line geometry recovery, and exponential orbit counting).
+
 ## Reproduction
 
 ```bash

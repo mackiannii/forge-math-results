@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "InfiniteGeometricExtremizers.exists_sharp_width_four_projective_line",
+    "InfiniteGeometricExtremizers.exists_exact_4_7_family",
+    "InfiniteGeometricExtremizers.refutes_conjecture_8_3_width_four_infinitely_many"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

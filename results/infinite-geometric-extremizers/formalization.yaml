@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Infinite Families of Sharp Width-4 Projective-Line Adjunction Extremizers"
+  description: >-
+    Unconditional Lean 4.28.0 formalization constructing explicit 4-uniform
+    hypergraph families attaining exact adjunction ratio d / (d + 3) for every
+    integer m >= 1 and d in {2, 3, 4} on 17^m + 1 + d colors, giving infinitely many
+    exact 4/7 extremizers (d = 4) and infinitely many width-4 counterexamples to
+    Conjecture 8.3 of Allagan et al. (arXiv:2612.00371v1). Combines the classical
+    PGL_2(GF(17^m)) circle design S(3, 18, 17^m + 1) with an explicit 7-STS(9)
+    partition on an 18-point template, with zero external combinatorial assumptions.
+  authors:
+    - "Mack Ianni"
+  responsible_maintainers:
+    - "Mack Ianni"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Explicit Sharp Width-Four Adjunction Extremizers on Projective Lines"
+    authors:
+      - "Mack Ianni"
+    type: "original-proof"
+    location: "InfiniteGeometricExtremizers (Challenge.lean / Solution.lean)"
+    relationship: "other"
+    note: >-
+      Elementary unconditional construction on P^1(GF(17^m)) using PGL_2-orbits of
+      P^1(GF(17)) and an explicit 7-STS(9) partition on two 9-point halves,
+      attaining exact ratio d / (d + 3) for all m >= 1 and d in {2, 3, 4}.
+    author_endorsement: "participated"
+  - title: "The Classification of Flag-Transitive Steiner 3-Designs"
+    authors:
+      - "Michael Huber"
+    id: "arXiv:math/0401350"
+    type: "article"
+    location: "Main Theorem (2)"
+    relationship: "background"
+    note: >-
+      Documents the classical PGL_2(GF(q^m)) / P^1(GF(q)) Steiner 3-design
+      S(3, q + 1, q^m + 1) used here at q = 17 for all m >= 1 via direct
+      linear-algebraic 3-transitivity and stabilizer verification.
+    author_endorsement: "not-contacted"
+  - title: "Beyond the First Two Choice-Number Thresholds of Complete Bipartite Graphs"
+    authors:
+      - "Julian Allagan"
+      - "Benkam Bobga Jr."
+      - "Kevin Pereyra"
+      - "Fidele F. Ngwane"
+      - "Shanzhen Gao"
+    id: "arXiv:2612.00371v1"
+    type: "article"
+    location: "Lemma 7.9 and Conjecture 8.3"
+    relationship: "background"
+    note: >-
+      Defines the list-coloring weight W_s(A), establishes the general lower bound
+      t / (1 + t - 1/s) (Lemma 7.9), and poses Conjecture 8.3 (1 - e^{-t}),
+      prior-art refuted at s = d = 3 by the Omega Institute (trureturing PR #38249).
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/the-omega-institute/trureturing/pull/38249"
+    relationship: "independent"
+    note: >-
+      Prior Lean 4 refutation of Conjecture 8.3 at width s = d = 3 using an 8-list
+      family with ratio 5/8. Our package provides infinitely many width-4 exact
+      extremizers attaining 2/5, 1/2, and 4/7.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05B05"
+    - "05C15"
+    - "05C65"
+    - "05D05"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed AI-assisted Lean 4 formalization workflow"
+      tool_setup: >-
+        Exact 7-STS(9) partition certificate verification on Fin 9 combined with
+        modular Lean 4.28.0 proofs across Interface.lean, Blocker.lean, Weight.lean,
+        Template18.lean, CircleDesign.lean, Gluing.lean, and Solution.lean, verified
+        with lean4checker --fresh and cross-environment Challenge/Solution comparison.
+  notes: >-
+    See repository-root AI_DISCLOSURE.md for full AI contribution and human
+    oversight disclosure.
+
+status:
+  scope: >-
+    Complete, unconditional Lean 4 formalization of the infinite width-4 sharpness
+    family on 17^m + 1 + d colors for every m >= 1 and d in {2, 3, 4}, the d = 4
+    exact 4/7 corollary, and the infinite width-4 refutation of Conjecture 8.3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "InfiniteGeometricExtremizers.exists_sharp_width_four_projective_line"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "InfiniteGeometricExtremizers.exists_exact_4_7_family"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "InfiniteGeometricExtremizers.refutes_conjecture_8_3_width_four_infinitely_many"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    States the exact indexed list-weight functional `indexedWeight` over finite
+    types `V` with `[Fintype V] [DecidableEq V]` and constructs the `17^m + 1`
+    exterior palette via `OnePoint (GaloisField 17 m)`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mack Ianni"
+  notes: >-
+    Verified independently with Lean 4.28.0 (warningAsError = true, autoImplicit = false),
+    lean4checker --fresh, cross-environment Challenge/Solution comparator check, and
+    transitive axiom inspection.
+
+alignment:
+  - source: "Infinite width-4 projective-line construction (m >= 1, d in {2, 3, 4})"
+    declaration: "InfiniteGeometricExtremizers.exists_sharp_width_four_projective_line"
+  - source: "Exact 4/7 extremizer family on 17^m + 5 colors (d = 4)"
+    declaration: "InfiniteGeometricExtremizers.exists_exact_4_7_family"
+  - source: "Infinite width-4 refutation of Conjecture 8.3 (arXiv:2612.00371v1)"
+    declaration: "InfiniteGeometricExtremizers.refutes_conjecture_8_3_width_four_infinitely_many"

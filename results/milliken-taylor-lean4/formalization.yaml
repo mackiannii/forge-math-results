@@ -109,8 +109,10 @@ review:
   reviewers:
     - "Mack Ianni"
   notes: >-
-    Verified independently with Lean 4.28.0, lean4checker --fresh, cross-environment
-    Challenge/Solution comparator, and transitive axiom inspection.
+    Verified independently with Lean 4.36.0 (Mathlib v4.36.0), cross-environment
+    Challenge/Solution comparator, transitive axiom inspection, and Palomar
+    reusable verification workflow. Earlier v4.28.0 build also replayed via
+    lean4checker --fresh. No independent human mathematical review has been recorded.
 
 alignment:
   - source: "Milliken (1975) / Taylor (1976) Infinite Milliken–Taylor Theorem (canonical form)"

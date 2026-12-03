@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ExtremizerRigidity.branching_tree_extension_bound",
+    "ExtremizerRigidity.lemma79_lower_bound",
+    "ExtremizerRigidity.equality_iff_local_exchange",
+    "ExtremizerRigidity.equality_implies_card_balance",
+    "ExtremizerRigidity.minimum_palette_lower_bound",
+    "ExtremizerRigidity.minimum_palette_iff_steiner_partition",
+    "ExtremizerRigidity.steiner_minimum_palette_forces_prime",
+    "ExtremizerRigidity.composite_palette_strict_lower_bound",
+    "ExtremizerRigidity.equality_palette_ge_7_at_4_4"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

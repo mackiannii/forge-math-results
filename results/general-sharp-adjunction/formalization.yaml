@@ -23,7 +23,7 @@ sources:
       - "Mack Ianni"
     type: "original-proof"
     location: "README.md and SharpAdj/*.lean"
-    relationship: "formalizes"
+    relationship: "other"
     note: >-
       Original universal attainment construction reducing arbitrary (s, d) to
       complete-host r-uniform F-designs, proving divisibility and blocker

@@ -1,0 +1,31 @@
+# Sharp adjunction with projective cocircuit exterior lists
+
+Let the exterior subfamily A₀ consist of all complements of hyperplanes in PG(k−1,q), where q is a prime power and k≥2. Every other old list has the same size s=q^{k−1} and meets the adjoined d-set D, with 2≤d≤s. Then a finite old family with Wₛ(A∪{D})/Wₛ(A)=d/(s+d−1) exists **if and only if (k,q,s,d)=(2,3,3,3)**. Additional exterior colors appearing only in marked lists cannot create exceptions. At rank one s=1 and the range d>1 is empty.
+
+## Consequences of equality
+
+A subset of the projective points hits all A₀ precisely when it spans the full space. Thus the minimal hitting sets of A₀ are the projective bases, with k elements. An extra exterior color cannot help hit A₀. Write a core for the result of deleting the sole marker c from an old minimal transversal meeting D.
+
+The local saturation argument in `equality-review.md` shows that each such core C misses exactly one old list, P∪{c}, and P has s−1 exterior points. All C+y with y∈P are avoiding old minimal transversals, and these are all avoiding minimal transversals containing C. For any basis B, adjoin the marker colors needed for its missed lists. Under equality every marked list has exactly one marker: for an old list L meeting D, select c∈L∩D, hit all lists by the complement of L together with c, then minimize. The resulting minimal transversal must retain c and its core misses L. Apply the unique-list property. Thus one may adjoin exactly the colors of the lists missed by B. The basis vertices remain essential because B minimally hits A₀, and every added marker is essential by construction. If B missed no list, it would be an avoiding old minimal transversal, but exchanging a basis point for a marker cannot restore the lost A₀ coverage. Therefore B misses exactly one list, and is a core. Conversely take any core C and a minimal A₀-hitting subset B⊆C. The basis B still misses the unique list missed by C. The preceding argument implies this is its only missed list. Thus B+c hits all old lists and minimality of C+c gives B=C. The cores are precisely the bases.
+
+Every avoiding minimal transversal Q contains exactly d bases. For each c∈D there is precisely one old minimal marked transversal in Q+c, with basis Q−x. Conversely, if B⊆Q is a basis, its marker c_B gives another recipient B+c_B inside Q+c_B. Uniqueness forces B=Q−x. Thus the d cores are distinct bases and exhaust them. Each marked list appears as the unique list missed by a core as above. If any y in its petal were outside the projective ground, C+y would contain only the original basis C, contrary to d≥2. This removes any unused-ground ambiguity.
+
+## The coordinate count
+
+Fix a basis C and its missed petal P. Each y∈P is a projective point outside C. Write j for its number of nonzero homogeneous basis coordinates. Then C+y has exactly j+1 bases: C itself and the j exchanges deleting one basis point with nonzero y-coordinate. Thus every y in P has the same j=d−1, where 2≤j≤k. The number of projective points of that support size is C(k,j)(q−1)^{j−1}. Necessarily
+
+    q^{k−1}−1 ≤ C(k,j)(q−1)^{j−1}.
+
+For q≥3 and k=3 the four coefficients (including j=0,1 for induction) are 1/(q−1), 3, 3(q−1), (q−1)². All are strictly less than q²−1. For q=2 and k=4 the five coefficients are 1,4,6,4,1, all strictly less than 7. Let aₖⱼ=C(k,j)(q−1)^{j−1}, taking missing coefficients zero. Pascal's recurrence gives aₖ₊₁,ⱼ=aₖⱼ+(q−1)aₖ,ⱼ₋₁. If every coefficient is less than q^{k−1}−1, each next coefficient is less than q(q^{k−1}−1)<qᵏ−1. This eliminates every k≥3 for q≥3 and every k≥4 for q=2.
+
+## Rank two
+
+The projective line has n=q+1 points, and the exterior lists are every q-subset. The coordinate count forces j=2 and d=3, so q≥3. Every exterior pair is a basis and misses a unique petal of size q−1, necessarily its complement. Color each pair by the marker of that complementary petal. Every exterior triple consists of a basis and a point of its petal and is an avoiding minimal transversal. Its three pairs must have three distinct colors by the unique-exchange property. Fix one point. All q pairs incident with it are pairwise differently colored since each two lie in a common triple. Hence q≤3. At q=3 take the four exterior triples on four points and tag each of the six exterior pairs by the color of its perfect matching, using three pairwise disjoint perfect matchings of K₄. Its old minimal transversals are the ten old triples, the six marked ones survive, and the ratio is 6/10=3/5. This realizes PG(1,3).
+
+## The Fano exception in the coordinate bound
+
+For k=3,q=2 we have s=4. Only j=2 has at least three eligible points, so d=3. If C={a,b,c} is a basis in GF(2)³, its petal is forced to be P(C)={a+b,a+c,b+c}, a Fano line. Every line occurs, by transitivity of GL₃(2) on projective lines. If two bases determine the same P they prescribe the same color. Indeed two different lists P+c₁,P+c₂ would both be missed by either basis, contradicting uniqueness. This gives a well-defined coloring of all seven Fano lines with three colors.
+
+For a basis {a,b,c}, Q={a,b,a+b,c} is an avoiding transversal. Its bases are obtained by deleting a, b, or a+b. The three resulting lines P(C′) are distinct. Their intersections with the line {a,b,a+b} are respectively a, b, and a+b. Their colors must be distinct since the three cores inside Q have different markers. The operation (C,y)↦Q=C+y, for y∈P(C), and the function C↦P(C) are GL₃(2)-equivariant, regardless of the marker assignment. The group is transitive on ordered pairs of distinct lines: their two distinct defining linear forms are linearly independent over GF(2), and an ordered pair of independent forms extends to a dual basis. Consequently *every* two distinct Fano lines must have different colors. This would require seven colors. It excludes the last case.
+
+This completes a written proof. Its substantive input about sharp adjunction is the previously reviewed equality structure following from [Allagan et al., Lemma 7.9](https://arxiv.org/html/2612.00371v1). The projective point count, coloring obstruction, and exceptional construction are explicit above. This result concerns complements of projective hyperplanes as the entire exterior list subfamily. The subfield-circle construction imposes a different exterior subfamily.

@@ -1,0 +1,51 @@
+# Structure of the geometric extremizers
+
+The projective-line construction gives exact weight ratios `2/5`, `1/2` and `4/7` for `(s,d)=(4,2),(4,3),(4,4)` on every exterior palette of size `17^m+1`, `m≥1`. The list family determines the geometry used to build it. It also permits independent local choices, giving exponentially many nonisomorphic extremizers at each large order. The results below are ordinary mathematical proofs with independent review. The [Lean verification](../VERIFICATION.md) concerns the general attainment theorem, its blocker calculation and the exponential comparison.
+
+## Why it works at every extension degree
+
+On 18 points, split the exterior into two sets of nine. Use a partition of the triples of each half into seven Steiner triple systems. Each point in the opposite half chooses one system for each marker; assign the systems so that every marked triple extends somewhere. A mixed triple has a unique opposite pair, hence extends to one facet per marker. A five-set contains either a pure four-set or a two-plus-two four-set, so it cannot consist entirely of designated deletion faces. This gives 648 avoiding and `216d` meeting old minimal transversals, with no new ones on adjunction. The [fixed incidence certificate](../checks/width_four.py) and [independent blocker enumeration](../checks/width_four_blockers.py) verify the displayed template.
+
+For `E=P¹(F_{17^m})`, the projective images of `P¹(F₁₇)` are 18-point circles. Each triple lies on one circle: a fractional linear map is determined by the images of `(∞,0,1)`, and any choice of three different preimages on the base subline can be normalized over the base field. Give each circle an independent copy of the template. Every exterior triple still has one owner, preventing cross-circle facets or extra free five-sets. There are `b=binom(17^m+1,3)/816` circles, `648b` avoiding old minimal sets and `216db` meeting ones, each of size `17^m−2`. Their common weight cancels, giving `d/(d+3)`. This proof includes `m=1` and composite `m`. [Full uniform proof](../projective-lines.md)
+
+## Indecomposability, recovery and enumeration
+
+The marker set comprises exactly the nonuniversal vertices of the old list family's 2-section (two points are adjacent when they share an old list). Connect two designated exterior four-sets if they share three points. On each circle there are precisely two connected components, each using all eighteen points. The different vertex degrees within either component recover the two halves. Distinct circles cannot be joined along a triple. Thus the old lists recover the circles and their halves without supplied labels. The exterior points and markers consequently cannot be trivial unused padding or separate components. Full affine dimension of the old list incidence vectors rules out disjoint-palette joins and whole-fiber copies. There is also no nontrivial hypergraph substitution module. Each exclusion has a specified operation and proof. [Proofs and product definitions](geometry.md)
+
+The family **does** decompose by gluing its circle designs. More generally the subsets closed under taking the circle through any three of their points, with at least three points, are exactly the projective images of intermediate subfield lines. Their orders are `17^k+1`, `k|m`. At prime `m` the only such orders are 18 and `17^m+1`. At composite `m` the intermediate field towers are visible in the list family. This observation concerns subsets closed under the recovered circles; it does not classify every accidentally sharp induced subfamily. [Subfield proof and classical algebraic attribution](geometry.md)
+
+Allow all relabelings of the given local template. For `m≥2`, two assignments are isomorphic exactly when a projective semilinear map and one common permutation of markers carry one to the other on every circle. Put `Q=17^m`, `N=Q+1` and `L_d=18!d!/2`. The number of isomorphism classes is
+
+\[
+ \frac{L_d^{\,b}}{mQ(Q^2-1)d!}\bigl(1+O(e^{-c_dN^2})\bigr).
+\]
+
+Almost every independent decoration has trivial automorphism group. Every moved exterior point forces order `N²` circles to move, which makes the probability of an accidental symmetry exponentially small. The factor two in `L_d` is the order of the local automorphism group; only the interchange of halves survives. Full incidence-graph and coordinate-permutation computations agreed on that group for all three `d`. [Classification and counting proof](asymmetry.md) · [Independent counting review](counting-review.md)
+
+## Other fields and widths
+
+The role of 17 is that `17+1=9+9` supports the local triple systems, and 17 is a prime power whose field lies in `F_{17^m}`. The triple-transitivity argument for circles applies to every prime power. The template supplies the additional incidence conditions. Within the stated two-half template the possible exterior orders are exactly `{18} ∪ {even N≥22}` for `d=3,4` and all even `N≥14` for `d=2`. Hence the subline construction works for every odd prime power `q≥23` and for `q=17`, at all `m≥1` and each `d=2,3,4`. The smaller `q=13,19` also work at `d=2`. The general two-half supply uses the published large-set theorem of Lu and Teirlinck. At `q=17` seven explicit systems suffice. This two-half construction does not furnish a local template of odd order `q+1` when `q` is even. [Precise assumptions and proof](two-half-spectrum.md)
+
+Width three has explicit affine-line families on `17^m` and `31^m` exterior points. At width five, the same nine-point affine plane that produced `5/8` for the four-direction problem attains `3/7` for **three** markers. The markers now label the three partitions of four directions into pairs. The 54 ovals give a self-blocking family with 126 old size-five transversals, of which 54 survive. Nine is the exact unrestricted minimum of exterior colors for `(5,3)`. The orbit witnesses also give `(5,2)=1/3` and `(6,2)=2/7` on eleven exterior points. [Affine-line proof](affine-transport.md) · [Field constructions](higher-widths.md) · [Nine-point proof and lower-bound replay](witt-review.md)
+
+A converse holds for a specific higher-width construction. Put `r=s−1`, take `2r+1` exterior points, and require the designated exterior facets to be exactly the complements of the marked `r`-sets. Each facet must have one marked face, and each bare set must extend to one facet per color. For odd `r≥3` this is possible exactly for two markers and two disjoint Steiner systems `S(r−1,r,2r+1)`. For even `r≥2` and three markers, the templates are in bijection on labeled points with Steiner systems `S(r+1,r+2,2r+4)` with three distinguished points. Either object determines the other. At `(5,3)` uniqueness of the small Witt design and transitivity of its automorphisms on triples give exactly one isomorphism class **within this template**. More generally, on this palette every sharp family equal to its own family of minimal hitting sets has complementary facets. Thus the nine-point example is unique among **all self-blocking sharp families** at `(5,3)`. We checked all 792 five-subsets against the 132 reconstructed Witt blocks. [Classification and proof](complementary-rigidity.md) · [Independent converse proof](witt-converse-review.md) · [Classical Witt design](https://www.geometrie.tuwien.ac.at/havlicek/pub/anothersimple.pdf)
+
+A separate obstruction shows that using complements of all hyperplanes of one simple projective geometry as the pure old lists can attain equality with `d>1` only for `PG(1,3)` at `(3,3)`. The universal construction still uses the [Glock–Kühn–Lo–Osthus decomposition theorem](https://arxiv.org/abs/1611.06827v3). [Projective-matroid obstruction](matroid-obstruction.md)
+
+## How small can the palette be?
+
+Let `N` count old colors outside the markers. In every sharp instance with `d≥2`, fix an avoiding old minimal transversal of size `k`, set `j=k−1` and `h=N−s`. The exchange structure gives
+
+\[
+ s-1\le j(h+2-j),\qquad N\ge s-2+\lceil2\sqrt{s-1}\rceil.
+\]
+
+Thus no fixed number of colors beyond `s` suffices as `s` grows, even for `d=2`. Equality in the rank bound forces a local Steiner system `S(p−1,p,j+p−1)` with `p=h+2−j`. Every prime factor of `j` must exceed `p`. In particular `s=m²+1`, `m≥2`, forces `N≥s+2m−1`. An independent proof by counting links gives the same bound and exceptional-width improvement. [Incidence proof and divisibility](palette-spectrum.md) · [Independent exchange proof](palette-growth-review.md)
+
+There is a second bound `N≥s+d−2`. Attaining it, or even having one avoiding transversal of size `d`, forces the minimum-palette Steiner model, so `s=d`. Outside that model `N≥s+d`. Its Steiner condition is the classical coloring question for `J(2k,k)`, `k=s−1`, posed by Erdős and Rosenfeld. The contribution here is forcing this known design problem from weighted equality. No solution of the remaining Johnson-graph problem follows. [Rigidity proof](palette-gap.md) · [Erdős Problem 835](https://www.erdosproblems.com/835)
+
+For `(4,4)` the unrestricted minimum is between **10 and 18** exterior colors. The upper endpoint is constructive. The lower endpoint excludes nine colors even when all old lists may change. The finite exclusions use a mathematical reduction to finite incidences, exhaustive normalization and propositional refutation certificates. [Reduction, certificates and replay](order-nine.md)
+
+## Priority
+
+Allagan et al. supplied the underlying inequality. Edmonds–Fulkerson blocker duality, Steiner large sets, spherical designs, the Witt systems, the inclusion-matrix identity and the underlying field identities are established mathematics. Classical Johnson graph coloring is an existing problem with its own literature and known obstructions. The applications assessed here are recovery, decomposition, counting, palette lower bounds and explicit weighted-adjunction realizations. Searches under the paper's conjecture, weighted blocker and transversal formulations, graph coloring, spherical and Witt designs found no earlier statement of these adjunction results. These are priority assessments as of 3 December 2026. Independent proof checks here include separate mathematical derivations and exact finite computations; they do not represent journal review.
