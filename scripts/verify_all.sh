@@ -35,7 +35,11 @@ echo "=== 8. Verify Erdős #600 Consecutive Intervals & Structural Reductions: e
 bash "$ROOT/results/erdos-600-consecutive-intervals/verify.sh"
 
 echo ""
-echo "=== 9. Verify Independent Formalization: erdos-895-hindman-formalization ==="
+echo "=== 9. Verify Erdős #600(ii) Induced-Matching Framework & Disproof Criterion: erdos-600-induced-matching ==="
+bash "$ROOT/results/erdos-600-induced-matching/verify.sh"
+
+echo ""
+echo "=== 10. Verify Independent Formalization: erdos-895-hindman-formalization ==="
 bash "$ROOT/results/erdos-895-hindman-formalization/verify.sh"
 
 echo ""

@@ -1,0 +1,213 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős #600(ii): Induced-Matching Construction, Tail-Density Record Orders, Exact Disproof Criterion, and Canonical Degree Bound"
+  description: >-
+    Unconditional Lean 4.28.0 / Mathlib v4.28.0 formalization of the induced-matching
+    extension framework for Erdős Problem #600(ii) (Erdős 1987 Problem 11): exact threshold
+    equivalence e(n, r) = F_r(n) + 1, unconditional Ruzsa–Szemerédi upper bound ρ_r(n) → 0
+    via SimpleGraph.triangle_removal, canonical neighborhood induced matchings of every
+    F_2-admissible graph (inducedness, pairwise edge-disjointness, exact partition of
+    G.edgeFinset, and 2 * card = degree), induced-matching vertex-extension construction
+    producing an F_3-admissible graph on Fin (n + k) with exact triangle multiplicities
+    (1 on all new edges and uncovered old edges, 2 on covered old edges) and exact edge
+    count |E(G)| + 2 * ∑ |M_i|, unconditional existence of infinitely many tail-density
+    record orders for ρ_2, exact and proportional induced-matching disproof criteria for
+    e(m, 3)/e(m, 2) → 1, and the contrapositive canonical degree bound on F_2(n)-extremizers
+    at tail-record orders. Zero external axioms and zero unformalized hypotheses.
+  authors:
+    - "Mack Ianni"
+  responsible_maintainers:
+    - "Mack Ianni"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Induced-Matching Extensions, Tail-Density Record Orders, and Disproof Criteria for Erdős #600(ii)"
+    authors:
+      - "Mack Ianni"
+    type: "original-proof"
+    location: "Defs.lean, Asymptotics.lean, InducedMatching.lean, DisproofCriterion.lean, Solution.lean"
+    relationship: "other"
+    note: >-
+      Original unconditional formalization of the canonical neighborhood induced-matching
+      decomposition, pairwise edge-disjoint induced-matching vertex extension to F_3-admissible
+      graphs, unconditional tail-density record orders for ρ_2, exact and proportional disproof
+      criteria for Erdős #600(ii), and the contrapositive canonical degree bound.
+    author_endorsement: "participated"
+  - title: "Some problems on finite and infinite graphs"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Logic and Combinatorics (Arcata, CA, 1985), Contemp. Math. 65 (1987), Problem 11, pp. 226–227"
+    relationship: "formalizes"
+    note: >-
+      Formulates the extremal triangle-multiplicity function e(n, r) and asks whether
+      e(n, r+1)/e(n, r) -> 1 for fixed r >= 2 (Part (ii)).
+    author_endorsement: "not-contacted"
+  - title: "Triple systems with no six points carrying three triangles"
+    authors:
+      - "Imre Z. Ruzsa"
+      - "Endre Szemerédi"
+    type: "article"
+    location: "Combinatorics (Proc. Fifth Hungarian Colloq., Keszthely, 1976), Vol. II, Colloq. Math. Soc. János Bolyai 18 (1978), 939–945"
+    relationship: "background"
+    note: >-
+      Establishes F_2(n) = o(n^2) via the Triangle Removal Lemma, used unconditionally here
+      from stock Mathlib v4.28.0 to prove infinitely many tail-density record orders.
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/600.lean"
+    relationship: "other"
+    note: >-
+      Conjecture statement of Erdős Problem #600 in FormalConjectures; this development
+      proves the threshold equivalence e_eq_sInf_erdos600Prop together with the unconditional
+      induced-matching extension framework, tail-density record orders, exact and proportional
+      disproof criteria for Part (ii), and the contrapositive canonical degree bound.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C35"
+    - "05C30"
+    - "05C70"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed AI-assisted formalization workflow"
+      tool_setup: >-
+        Lean 4.28.0 / Mathlib v4.28.0 with strict module isolation (warningAsError = true,
+        autoImplicit = false), cross-environment Challenge/Solution comparator, transitive
+        axiom audit, and lean4checker --fresh verification.
+  notes: >-
+    See repository-root AI_DISCLOSURE.md for full AI contribution and human
+    oversight disclosure.
+
+status:
+  scope: >-
+    100% unconditional formalization covering all nine declarations in Challenge.lean:
+    e_eq_sInf_erdos600Prop, density_tendsto_zero, canonical_matching_is_induced_and_disjoint,
+    induced_matching_extension_admissible_and_card, F3_ge_of_induced_matchings,
+    exists_infinitely_many_tail_record_orders, induced_matching_disproves_part_ii,
+    induced_matching_proportional_disproof, and part_ii_implies_canonical_degree_bound.
+    Zero external premises, zero sorrys in proof modules, and standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos600InducedMatching.e_eq_sInf_erdos600Prop"
+      file: "Asymptotics.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.density_tendsto_zero"
+      file: "Asymptotics.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.canonical_matching_is_induced_and_disjoint"
+      file: "InducedMatching.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.induced_matching_extension_admissible_and_card"
+      file: "InducedMatching.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.F3_ge_of_induced_matchings"
+      file: "InducedMatching.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.exists_infinitely_many_tail_record_orders"
+      file: "Asymptotics.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.induced_matching_disproves_part_ii"
+      file: "DisproofCriterion.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.induced_matching_proportional_disproof"
+      file: "DisproofCriterion.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.part_ii_implies_canonical_degree_bound"
+      file: "DisproofCriterion.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Formalized over `SimpleGraph (Fin n)` with `Admissible G r`, `F n r : ℕ`,
+    `e n r : ℕ := F n r + 1`, `ρ n r : ℝ := (F n r : ℝ) / (n : ℝ)^2`,
+    `IsInducedMatching G S`, `canonicalMatching G v`, `inducedMatchingExtension G M`,
+    and `TailRecord n`. Matches Erdős (1987) Problem 11 verbatim via `e_eq_sInf_erdos600Prop`.
+    The Ruzsa–Szemerédi upper bound `ρ_r(n) → 0` and infinitely many tail-density record
+    orders are proved unconditionally from stock Mathlib v4.28.0 without external assumptions.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mack Ianni"
+  notes: >-
+    Verified independently with Lean 4.28.0 (-DwarningAsError=true -DautoImplicit=false),
+    cross-environment Challenge/Solution comparator audit, transitive #print axioms check,
+    and lean4checker --fresh Solution. External peer review not yet recorded.
+
+alignment:
+  - source: "Erdős (1987) Problem 11 threshold equivalence: e(n, r) = sInf {k | Erdos600Prop n k r}"
+    declaration: "Erdos600InducedMatching.e_eq_sInf_erdos600Prop"
+  - source: "Ruzsa–Szemerédi upper bound: ρ_r(n) → 0 via Triangle Removal Lemma"
+    declaration: "Erdos600InducedMatching.density_tendsto_zero"
+  - source: "Canonical neighborhood induced-matching partition and 2 * card = degree identity"
+    declaration: "Erdos600InducedMatching.canonical_matching_is_induced_and_disjoint"
+  - source: "Induced-matching extension exact triangle multiplicities, F_3-admissibility, and edge count"
+    declaration: "Erdos600InducedMatching.induced_matching_extension_admissible_and_card"
+  - source: "Extremal lower bound F_3(n + k) >= |E(G)| + 2 * sum |M_i|"
+    declaration: "Erdos600InducedMatching.F3_ge_of_induced_matchings"
+  - source: "Unconditional existence of infinitely many tail-density record orders for ρ_2"
+    declaration: "Erdos600InducedMatching.exists_infinitely_many_tail_record_orders"
+  - source: "Exact induced-matching disproof criterion for Erdős #600(ii)"
+    declaration: "Erdos600InducedMatching.induced_matching_disproves_part_ii"
+  - source: "Proportional induced-matching disproof criterion for Erdős #600(ii)"
+    declaration: "Erdos600InducedMatching.induced_matching_proportional_disproof"
+  - source: "Contrapositive canonical degree bound on F_2(n)-extremizers at tail-record orders"
+    declaration: "Erdos600InducedMatching.part_ii_implies_canonical_degree_bound"

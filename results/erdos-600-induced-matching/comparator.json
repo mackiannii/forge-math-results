@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos600InducedMatching.e_eq_sInf_erdos600Prop",
+    "Erdos600InducedMatching.density_tendsto_zero",
+    "Erdos600InducedMatching.canonical_matching_is_induced_and_disjoint",
+    "Erdos600InducedMatching.induced_matching_extension_admissible_and_card",
+    "Erdos600InducedMatching.F3_ge_of_induced_matchings",
+    "Erdos600InducedMatching.exists_infinitely_many_tail_record_orders",
+    "Erdos600InducedMatching.induced_matching_disproves_part_ii",
+    "Erdos600InducedMatching.induced_matching_proportional_disproof",
+    "Erdos600InducedMatching.part_ii_implies_canonical_degree_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
