@@ -27,7 +27,11 @@ echo "=== 6. Verify Standalone Library: milliken-taylor-lean4 ==="
 bash "$ROOT/results/milliken-taylor-lean4/verify.sh"
 
 echo ""
-echo "=== 7. Verify Independent Formalization: erdos-895-hindman-formalization ==="
+echo "=== 7. Verify Schrijver SDP Critical Supports: schrijver-sdp-critical-support ==="
+bash "$ROOT/results/schrijver-sdp-critical-support/verify.sh"
+
+echo ""
+echo "=== 8. Verify Independent Formalization: erdos-895-hindman-formalization ==="
 bash "$ROOT/results/erdos-895-hindman-formalization/verify.sh"
 
 echo ""

@@ -37,6 +37,17 @@ jobs:
       execution_profile: palomar-standard-v1
       options: '{"project_path":"results/milliken-taylor-lean4","comparator_config_path":"results/milliken-taylor-lean4/comparator.json","formalization_metadata_path":"results/milliken-taylor-lean4/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
 
+  palomar-preflight-schrijver-sdp:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: schrijvr0001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"results/schrijver-sdp-critical-support","comparator_config_path":"results/schrijver-sdp-critical-support/comparator.json","formalization_metadata_path":"results/schrijver-sdp-critical-support/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
   palomar-preflight-erdos-895:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
     with:

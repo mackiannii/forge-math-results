@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Critical Supports in the Trace-One Schrijver Semidefinite Program"
+  description: >-
+    Formalizes in Lean 4 a 6-vertex, 10-edge refutation (complement of P_6) of
+    Chung and Richardson's critical-support decomposition conjecture (Conjecture 5.7,
+    restated as Conjecture 2.8 in Liu and Yuan, arXiv:2612.01591v1), together with
+    a completely positive optimal-face entry identity (X 1 3 = X 1 4) and an infinite
+    obstruction family showing every 3-colorable finite graph containing overline{P_6}
+    as a subgraph admits an optimal matrix of value 3 with no critical-support convex
+    decomposition. Distinct from the original 6-vertex, 12-edge (K_{2,2,2}) disproof
+    of Liu and Yuan (Theorem 2.9), and accompanied by an unformalized 9-edge integer
+    certificate and a 5-vertex lower-bound proof.
+  authors:
+    - "Mack Ianni"
+  responsible_maintainers:
+    - "Mack Ianni"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Ten-Edge Counterexample, Infinite 3-Colorable Obstruction Family, and CP Face Identity for the Schrijver SDP"
+    authors:
+      - "Mack Ianni"
+    type: "original-proof"
+    location: "README.md, full-proof-note.md, and SchrijverCritical/*.lean"
+    relationship: "other"
+    note: >-
+      Original formalization and proof developed together with this repository. Formalizes the tighter 6-vertex, 10-edge witness (overline{P_6}), the full
+      disproof (`SchrijverCritical.verified_disproof`), the strict partial
+      breakthrough (`SchrijverCritical.verified_partial`), the CP face identity
+      (`SchrijverCritical.cp_optimal_eq_13_14`), and the infinite 3-colorable
+      obstruction family (`SchrijverCritical.family_obstruction`). The 5-vertex
+      minimum-order classification (`minimum-order.md`) and 9-edge counterexample
+      certificate (`nine-edge-certificate.md`, `nine_edge_certificate.py`) are
+      accompanying informal/computational notes. Distinct from Liu and Yuan's
+      original 6-vertex, 12-edge K_{2,2,2} disproof (Theorem 2.9).
+    author_endorsement: "participated"
+  - title: "Weighted Laplacians and the Sigma Function of a Graph"
+    authors:
+      - "Fan Chung"
+      - "Ross M. Richardson"
+    id: "https://fanchung.ucsd.edu/wp/sigma.pdf"
+    type: "article"
+    location: "Conjecture 5.7"
+    relationship: "background"
+    note: >-
+      Original formulation of the sigma-critical support decomposition conjecture
+      for optimal matrices in the trace-one Schrijver semidefinite program.
+    author_endorsement: "not-contacted"
+  - title: "A_alpha-matrix thresholds, Schrijver number, and the clique number"
+    authors:
+      - "Xin Liu"
+      - "Xiying Yuan"
+    id: "arXiv:2612.01591v1"
+    type: "article"
+    location: "Conjecture 2.8 and Theorem 2.9"
+    relationship: "background"
+    note: >-
+      Restates Chung and Richardson's conjecture as Conjecture 2.8 and establishes
+      the original disproof in Theorem 2.9 using a 6-vertex, 12-edge graph
+      (K_{2,2,2}). Our 10-edge witness and infinite 3-colorable obstruction family
+      refine the structural obstruction and do not claim priority for the initial
+      refutation of Conjecture 5.7 / Conjecture 2.8.
+    author_endorsement: "not-contacted"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C50"
+    - "05C15"
+    - "90C22"
+    - "05C69"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed AI-assisted mathematical discovery and Lean 4 formalization"
+      tool_setup: >-
+        Lean 4.28.0 / Mathlib v4.28.0 with strict module isolation, cross-environment
+        Challenge/Solution comparator, transitive axiom audit, and lean4checker --fresh.
+  notes: >-
+    See repository-root AI_DISCLOSURE.md for full AI contribution and human
+    oversight disclosure.
+
+status:
+  scope: >-
+    Unconditional Lean 4 formalization of the 6-vertex, 10-edge witness overline{P_6},
+    complete refutation `SchrijverCritical.verified_disproof : ¬ TargetConjecture`,
+    partial breakthrough `SchrijverCritical.verified_partial : PartialBreakthrough`,
+    CP optimal-face identity `SchrijverCritical.cp_optimal_eq_13_14`, and infinite
+    3-colorable obstruction family `SchrijverCritical.family_obstruction`. Zero external
+    mathematical assumptions. The 5-vertex minimum-order proof (`minimum-order.md`)
+    and 9-edge reduction (`nine-edge-certificate.md`, backed by integer checker
+    `nine_edge_certificate.py`) are not formalized in Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "SchrijverCritical.verified_disproof"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "SchrijverCritical.verified_partial"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "SchrijverCritical.cp_optimal_eq_13_14"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "SchrijverCritical.family_obstruction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Challenge.lean encodes Chung and Richardson Conjecture 5.7 (Liu and Yuan Conjecture 2.8)
+    verbatim over finite graphs `SimpleGraph (Fin n)` with `IsSymmPosSemidef`,
+    `IsSchrijverFeasible`, and `IsSigmaCritical`. The formal disproof uses a tighter
+    6-vertex, 10-edge witness (`overline{P_6}`) rather than Liu and Yuan's 12-edge
+    `K_{2,2,2}` construction, and `SchrijverCritical.family_obstruction` extends this
+    witness to all 3-colorable finite graphs containing `overline{P_6}` as a subgraph.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mack Ianni"
+  notes: >-
+    Verified independently with Lean 4.28.0 (-DwarningAsError=true -DautoImplicit=false),
+    cross-environment Challenge/Solution comparator, transitive axiom audit, and
+    lean4checker --fresh Solution. External mathematical peer review not yet recorded.
+
+alignment:
+  - source: "Chung & Richardson Conjecture 5.7 / Liu & Yuan Conjecture 2.8 refutation via 10-edge witness"
+    declaration: "SchrijverCritical.verified_disproof"
+  - source: "6-vertex witness partial properties and CP-cone non-membership"
+    declaration: "SchrijverCritical.verified_partial"
+  - source: "Completely positive optimal-face entry equality X 1 3 = X 1 4 on overline{P_6}"
+    declaration: "SchrijverCritical.cp_optimal_eq_13_14"
+  - source: "Infinite obstruction family for 3-colorable graphs containing overline{P_6}"
+    declaration: "SchrijverCritical.family_obstruction"

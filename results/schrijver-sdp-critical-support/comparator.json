@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SchrijverCritical.verified_disproof",
+    "SchrijverCritical.verified_partial",
+    "SchrijverCritical.cp_optimal_eq_13_14",
+    "SchrijverCritical.family_obstruction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
