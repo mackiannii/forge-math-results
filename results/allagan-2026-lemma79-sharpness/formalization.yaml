@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact 3/5 Sharpness of Allagan et al. Lemma 7.9 at s = d = 3"
+  description: >-
+    Constructs a self-dual 10-list 3-uniform intersecting family A10 on 7 colors
+    using the 1-factorization of K_4 and proves in Lean 4 that adjoining D3 = {0,1,2}
+    yields W_3(A10) = 10/27, W_3(A10+) = 2/9, and exact ratio 3/5, matching the
+    unconditional lower bound t/(1+t-1/s) of Allagan et al. (arXiv:2612.00371v1,
+    Lemma 7.9) with exact equality. Also deduces ¬ SharpAdjunctionConjecture
+    (Conjecture 8.3, previously refuted at ratio 5/8 by the Omega Institute, PR #38249).
+  authors:
+    - "Mack Ianni"
+  responsible_maintainers:
+    - "Mack Ianni"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Exact Sharpness of the Adjoining-One-List Weight Inequality at s = d = 3"
+    authors:
+      - "Mack Ianni"
+    type: "original-proof"
+    location: "MANUSCRIPT.md, Theorem 2"
+    relationship: "formalizes"
+    note: >-
+      Original sharpness construction A10 attaining exact equality 3/5 in Lemma 7.9
+      at s = d = 3. The refutation of Conjecture 8.3 is independently attributed to
+      the Omega Institute's earlier 5/8 counterexample (trureturing PR #38249).
+    author_endorsement: "participated"
+  - title: "Beyond the First Two Choice-Number Thresholds of Complete Bipartite Graphs"
+    authors:
+      - "Julian Allagan"
+      - "Benkam Bobga Jr."
+      - "Kevin Pereyra"
+      - "Fidele F. Ngwane"
+      - "Shanzhen Gao"
+    id: "arXiv:2612.00371v1"
+    type: "article"
+    location: "Lemma 7.9 and Conjecture 8.3"
+    relationship: "background"
+    note: >-
+      Defines W_s(A), proves Lemma 7.9 (lower bound t/(1+t-1/s)), and poses
+      Conjecture 8.3 (Sharp adjunction).
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/the-omega-institute/trureturing/pull/38249"
+    relationship: "independent"
+    note: >-
+      Prior Lean 4 refutation of Conjecture 8.3 at s = d = 3 using an 8-list family
+      with ratio 5/8 = 0.625, explicitly leaving the optimal overlapping ratio
+      between 3/5 and 5/8 open.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C15"
+    - "05D05"
+    - "05C65"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed AI-assisted discovery and Lean 4 formalization workflow"
+      tool_setup: >-
+        Exact rational subset enumeration for extremal search, followed by Lean 4.28.0
+        proof synthesis and independent verification via lean4checker --fresh and
+        cross-environment Challenge/Solution comparator auditing.
+  notes: >-
+    See repository-root AI_DISCLOSURE.md for full AI contribution and human
+    oversight disclosure.
+
+status:
+  scope: >-
+    Complete formalization of the A10 construction, exact minimal hitting-set
+    classification of A10 and A10+, exact rational weights W_3(A10) = 10/27 and
+    W_3(A10+) = 2/9, exact 3/5 ratio matching Lemma 7.9, and implied refutation of
+    Conjecture 8.3. The general proof of Lemma 7.9 and the d <= 2 analysis in
+    MANUSCRIPT.md remain informal prose.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "AllaganSharpness35.exact_sharpness_3_5"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "AllaganSharpness35.exists_exact_sharpness_3_5"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "AllaganSharpness35.allagan_sharpness_3_5"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "AllaganSharpness35.refutes_sharp_adjunction_conjecture"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Challenge.lean formalizes W_s(A) over arbitrary finite types α with [DecidableEq α]
+    and instantiates the sharpness witness on Fin 7. The refutation of Conjecture 8.3
+    is stated as a direct corollary of the 3/5 construction and explicitly credits
+    the Omega Institute's earlier 5/8 disproof.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mack Ianni"
+  notes: >-
+    Verified independently with Lean 4.28.0 (-DwarningAsError=true -DautoImplicit=false),
+    lean4checker --fresh, cross-environment Challenge/Solution comparator check, and
+    transitive axiom inspection. External mathematical peer review pending author
+    correspondence.
+
+alignment:
+  - source: "MANUSCRIPT.md Theorem 2 (exact 3/5 equality for A10)"
+    declaration: "AllaganSharpness35.exact_sharpness_3_5"
+  - source: "MANUSCRIPT.md Theorem 2 (existential sharpness at s = d = 3)"
+    declaration: "AllaganSharpness35.exists_exact_sharpness_3_5"
+  - source: "MANUSCRIPT.md Theorem 2 (full bundled specification)"
+    declaration: "AllaganSharpness35.allagan_sharpness_3_5"
+  - source: "arXiv:2612.00371v1 Conjecture 8.3 negation (prior refutation: Omega PR #38249)"
+    declaration: "AllaganSharpness35.refutes_sharp_adjunction_conjecture"

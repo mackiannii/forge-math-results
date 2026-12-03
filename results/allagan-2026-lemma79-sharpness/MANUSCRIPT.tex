@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\title{Exact Sharpness of the Adjoining-One-List Weight Inequality at $s = d = 3$}
+\author{Mack Ianni\thanks{AI-assisted discovery and Lean 4 formalization; full disclosure in repository \texttt{AI\_DISCLOSURE.md}.}}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a finite $s$-uniform family $\mathcal{A}$ of sets with inclusion-minimal hitting-set family $\mathcal{H}(\mathcal{A})$, Allagan, Bobga, Pereyra, Ngwane, and Gao (\texttt{arXiv:2612.00371v1}) study the weight $W_s(\mathcal{A}) := \sum_{T \in \mathcal{H}(\mathcal{A})} s^{-|T|}$ under adjoining a single $d$-element set $D$ ($0 < d \le s$, $t = d/s$) to form $\mathcal{A}^+ := \mathcal{A} \cup \{D\}$. Their Lemma~7.9 proves $W_s(\mathcal{A}^+) \ge \frac{t}{1+t-1/s} W_s(\mathcal{A})$, while Conjecture~8.3 proposed strengthening the factor to $1 - e^{-t}$. Conjecture~8.3 was first disproved by the Omega Institute (\texttt{trureturing} PR~\#38249) at $s = d = 3$ using an $8$-list family achieving ratio $5/8 = 0.625 < 1 - e^{-1}$, leaving open the sharp optimal ratio between $3/5$ and $5/8$. We show that Lemma~7.9 already strictly exceeds $1 - e^{-d/s}$ for all $d \in \{1,2\}$ and all $s \ge d$, and construct a self-dual $10$-list $3$-uniform intersecting family $\mathcal{A}_{10}$ on $7$ colors via the $1$-factorization of $K_4$ satisfying $W_3(\mathcal{A}_{10}) = 10/27$, $W_3(\mathcal{A}_{10}^+) = 2/9$, and exact ratio $3/5$, matching Lemma~7.9 with equality. All calculations for $\mathcal{A}_{10}$ and the implied negation of Conjecture~8.3 are formally verified in Lean~4.28.0 under standard axioms only.
+\end{abstract}
+
+\section{Preliminaries and Attribution}
+Let $\mathcal{A}$ be a finite indexed family of $s$-element subsets ($s \ge 1$) of $C(\mathcal{A}) := \bigcup_{L \in \mathcal{A}} L$. A subset $T \subseteq C(\mathcal{A})$ is a \emph{hitting set} of $\mathcal{A}$ if $T \cap L \neq \emptyset$ for all $L \in \mathcal{A}$. Let $\mathcal{H}(\mathcal{A})$ denote the family of inclusion-minimal hitting sets of $\mathcal{A}$, and set
+\[
+  W_s(\mathcal{A}) := \sum_{T \in \mathcal{H}(\mathcal{A})} s^{-|T|}.
+\]
+For a $d$-set $D$ ($0 \le d \le s$, $t = d/s$) and $\mathcal{A}^+ := \mathcal{A} \cup \{D\}$, Allagan et al.~\cite{allagan2026} prove in Lemma~7.9 that
+\[
+  W_s(\mathcal{A}^+) \ge \frac{t}{1 + t - 1/s}\, W_s(\mathcal{A}) = \frac{d}{s + d - 1}\, W_s(\mathcal{A}) \qquad (t > 0),
+\]
+and conjecture in Conjecture~8.3 that $W_s(\mathcal{A}^+) \ge (1 - e^{-t}) W_s(\mathcal{A})$. Conjecture~8.3 was first refuted by the Omega Institute~\cite{omega2026} at $s = d = 3$ via an $8$-list family $\mathcal{A}_8$ with $W_3(\mathcal{A}_8) = 32/81$, $W_3(\mathcal{A}_8^+) = 20/81$, and ratio $5/8 = 0.625 < 1 - e^{-1}$, leaving open the exact optimal ratio between $3/5$ and $5/8$.
+
+\section{Minimality of $(s, d) = (3, 3)$}
+\begin{proposition}
+For every integer $s \ge 1$ and $d \in \{1, 2\}$ with $d \le s$,
+\[
+  \frac{d}{s + d - 1} > 1 - e^{-d/s}.
+\]
+\end{proposition}
+\begin{proof}
+Let $t = d/s > 0$. For $d = 1$, $t > 1 - e^{-t}$ since $e^{-t} > 1 - t$. For $d = 2$, $\frac{2}{s+1} = \frac{2t}{2+t}$ and
+\[
+  (2 - t)e^t = 2 + t - \sum_{k=3}^{\infty} \frac{k - 2}{k!}\, t^k < 2 + t \qquad (t > 0).
+\]
+Dividing by $(2 + t)e^t > 0$ gives $\frac{2-t}{2+t} < e^{-t}$, hence $1 - e^{-t} < \frac{2t}{2+t} = \frac{2}{s+1}$.
+\end{proof}
+Thus Conjecture~8.3 follows unconditionally from Lemma~7.9 whenever $d \le 2$ (with equality in Lemma~7.9 at $s = d = 2$ via $\{\{2,3\},\{0,2\},\{1,3\}\}$ and $D=\{0,1\}$, giving ratio $2/3$). Hence $(s, d) = (3, 3)$ is the smallest parameter pair where Lemma~7.9 falls below $1 - e^{-t}$.
+
+\section{Exact $3/5$ Sharpness Construction at $s = d = 3$}
+Partition $C = D \sqcup E$ with $D := \{0,1,2\}$ and $E := \{3,4,5,6\}$. Let
+\[
+  \mathcal{M}_0 = \bigl\{\{3,4\},\{5,6\}\bigr\}, \qquad
+  \mathcal{M}_1 = \bigl\{\{3,5\},\{4,6\}\bigr\}, \qquad
+  \mathcal{M}_2 = \bigl\{\{3,6\},\{4,5\}\bigr\}
+\]
+be the unique $1$-factorization of $K_4$ on $E$, and define the $10$-list $3$-uniform family
+\[
+  \mathcal{A}_{10} := \binom{E}{3} \cup \mathcal{B}, \qquad
+  \mathcal{B} := \bigl\{\{i\} \cup M : i \in \{0,1,2\},\; M \in \mathcal{M}_i\bigr\}.
+\]
+\begin{theorem}
+For $\mathcal{A}_{10}$ and $D = \{0,1,2\}$:
+\begin{enumerate}
+  \item $\mathcal{H}(\mathcal{A}_{10}) = \mathcal{A}_{10}$, so $W_3(\mathcal{A}_{10}) = \frac{10}{27}$;
+  \item $\mathcal{H}(\mathcal{A}_{10}^+) = \mathcal{B}$, so $W_3(\mathcal{A}_{10}^+) = \frac{6}{27} = \frac{2}{9}$;
+  \item $W_3(\mathcal{A}_{10}^+) / W_3(\mathcal{A}_{10}) = \frac{3}{5}$, matching Lemma~7.9 with exact equality.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Step 1 ($\mathcal{A}_{10} \subseteq \mathcal{H}(\mathcal{A}_{10})$).}
+Every pair of triples in $\binom{E}{3}$ shares $2$ elements; every triple in $\binom{E}{3}$ omits one element of $E$ and therefore intersects every matching edge $M \in \mathcal{M}_i$; and for $\{i\}\cup M, \{j\}\cup M' \in \mathcal{B}$, either $i = j$ or $M$ and $M'$ lie in distinct perfect matchings of $K_4$ so $M \neq E \setminus M'$ and $M \cap M' \neq \emptyset$. Hence $\mathcal{A}_{10}$ is pairwise intersecting, so every $T \in \mathcal{A}_{10}$ is a hitting set. For minimality: if $T = E \setminus \{e\} \in \binom{E}{3}$ and $x \in T$, then $\{x,e\} \in \mathcal{M}_i$ for a unique $i \in D$, and $\{i,x,e\} \in \mathcal{B}$ meets $T$ solely at $x$; if $T = \{i,u,v\} \in \mathcal{B}$ with $E \setminus \{u,v\} = \{w,z\}$, then $\{i,w,z\} \in \mathcal{B}$, $\{u,w,z\} \in \binom{E}{3}$, and $\{v,w,z\} \in \binom{E}{3}$ are private lists for $i,u,v$, respectively.
+
+\emph{Step 2 (Completeness for $\mathcal{A}_{10}$).}
+Any hitting set $T$ of $\mathcal{A}_{10}$ meets every $3$-subset of $E$, so $|T \cap E| \ge 2$. If $|T \cap E| \ge 3$, then $T$ contains a member of $\binom{E}{3}$. If $|T \cap E| = 2$, write $M = T \cap E$ and $M' = E \setminus M$; then $\{M, M'\} = \mathcal{M}_i$ for a unique $i \in D$, and hitting $\{i\} \cup M' \in \mathcal{B}$ forces $i \in T$, hence $\{i\} \cup M \subseteq T$. Thus $\mathcal{H}(\mathcal{A}_{10}) = \mathcal{A}_{10}$ and $W_3(\mathcal{A}_{10}) = 10 \cdot 3^{-3} = 10/27$.
+
+\emph{Step 3 ($\mathcal{H}(\mathcal{A}_{10}^+) = \mathcal{B}$).}
+Every $B \in \mathcal{B}$ meets $D$ and is minimal for $\mathcal{A}_{10}$, so $\mathcal{B} \subseteq \mathcal{H}(\mathcal{A}_{10}^+)$. Conversely, any hitting set $T$ of $\mathcal{A}_{10}^+$ contains some $i \in D$ and (by Step~2) some $U \in \mathcal{A}_{10}$. If $U \in \mathcal{B}$, we are done; if $U \in \binom{E}{3}$, then by pigeonhole at least one edge $M \in \mathcal{M}_i$ satisfies $M \subseteq U$, so $\{i\} \cup M \subseteq T$ with $\{i\} \cup M \in \mathcal{B}$. Therefore $\mathcal{H}(\mathcal{A}_{10}^+) = \mathcal{B}$, $W_3(\mathcal{A}_{10}^+) = 6 \cdot 3^{-3} = 2/9$, and $W_3(\mathcal{A}_{10}^+)/W_3(\mathcal{A}_{10}) = 3/5$.
+\end{proof}
+
+\section{Nested Hierarchy and Obstructions for $s \ge 4$}
+Deleting triples of $\binom{E}{3}$ from $\mathcal{A}_{10}$ recovers the Omega Institute witness $\mathcal{A}_8 = \mathcal{A}_{10} \setminus \{\{3,5,6\},\{4,5,6\}\}$ (ratio $5/8$) and an intermediate $9$-list family $\mathcal{A}_9 = \mathcal{A}_{10} \setminus \{\{4,5,6\}\}$ (ratio $19/31$):
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+Family & Lists & $|\mathcal{H}(\mathcal{A})|$ & $|\mathcal{H}(\mathcal{A}^+)|$ & $W_3(\mathcal{A})$ & $W_3(\mathcal{A}^+)$ & Ratio \\
+\midrule
+$\mathcal{A}_8$ (Omega PR \#38249) & $8$ & $12$ & $8$ & $32/81$ & $20/81$ & $5/8 = 0.6250$ \\
+$\mathcal{A}_9$ & $9$ & $11$ & $7$ & $31/81$ & $19/81$ & $19/31 \approx 0.6129$ \\
+$\mathcal{A}_{10}$ (this note) & $10$ & $10$ & $6$ & $10/27$ & $2/9$ & $3/5 = 0.6000$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In Lemma~7.9's proof, equality for $t > 1/s$ requires no surviving new minimal hitting sets ($V = H$) and saturation of the charge bound $\sum_{Q \supseteq T \setminus \{c\}} s^{-|Q|} = (s-1) s^{-|T|}$ for every $T \in \mathcal{H}(\mathcal{A})$ meeting $D$. Within the uniform self-dual ansatz $\mathcal{H}_{\mathrm{avoid}} = \binom{E}{s}$ and $\mathcal{H}_{\mathrm{hit}} = \bigcup_{c \in D}\{\{c\} \cup S : S \in \mathcal{F}_c\}$, this forces $|E| = 2s-2$ and requires each complement family $\{E \setminus S : S \in \mathcal{F}_c\}$ to be a Steiner system $S(s-2, s-1, 2s-2)$ with no complement collisions across distinct $c \in D$. At $s = 4$, $S(2,3,6)$ does not exist; at $s = 5$, $S(3,4,8) \cong \mathrm{AG}(3,2)$ is complement-closed and admits at most $D(3,4,8) = 2 < 3$ pairwise disjoint copies on $8$ points. Whether non-uniform hitting-set families achieve $d/(s+d-1)$ for $s \ge 4$, $d \ge 3$ remains open.
+
+\begin{thebibliography}{9}
+\bibitem{allagan2026}
+J.~Allagan, B.~Bobga~Jr., K.~Pereyra, F.~F.~Ngwane, and S.~Gao,
+\emph{Beyond the First Two Choice-Number Thresholds of Complete Bipartite Graphs},
+\texttt{arXiv:2612.00371v1} (2026).
+
+\bibitem{omega2026}
+The Omega Institute,
+\emph{Allagan et al.\ Conjecture~8.3 on sharp adjunction},
+\texttt{trureturing} PR~\#38249 (2026),
+\url{https://the-omega-institute.github.io/trureturing-mdbook/Problems/allagan-et-al-2026-sharp-adjunction.html}.
+\end{thebibliography}
+\end{document}

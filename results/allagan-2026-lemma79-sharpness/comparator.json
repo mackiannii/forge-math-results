@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AllaganSharpness35.exact_sharpness_3_5",
+    "AllaganSharpness35.refutes_sharp_adjunction_conjecture",
+    "AllaganSharpness35.allagan_sharpness_3_5",
+    "AllaganSharpness35.exists_exact_sharpness_3_5"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

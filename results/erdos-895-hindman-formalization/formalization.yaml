@@ -1,0 +1,162 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Complete Lean 4 Formalization of Erdős Problem #895 (Finite-Dimensional Independent Hindman Sets)"
+  description: >-
+    Provides a complete, unconditional Lean 4.28.0 formalization of
+    Erdos895.erdos_895.variants.hindman (the triangle-free, arbitrary finite-dimensional
+    independent finite-sums theorem): for every k, every sufficiently large triangle-free
+    graph on {1, ..., n} contains strictly increasing a_1 < ... < a_k whose nonempty finite
+    sums form an independent set. The mathematical theorem was previously established in
+    strictly greater generality (for all K_m-free graphs, m >= 3) by Łuczak, Rödl, and
+    Schoen (1998, Theorem 5); no claim of novel mathematical discovery is made. Includes a
+    self-contained Galvin–Glazer ultrafilter formalization of the Infinite Milliken–Taylor
+    Theorem, a closed-form recursive transitive-triangle gadget, and Tychonoff compactness.
+  authors:
+    - "Mack Ianni"
+  responsible_maintainers:
+    - "Mack Ianni"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Independent finite sums in graphs defined on the natural numbers"
+    authors:
+      - "Tomasz Łuczak"
+      - "Vojtěch Rödl"
+      - "Tomasz Schoen"
+    id: "doi:10.1016/S0012-365X(97)00064-2"
+    type: "article"
+    location: "Discrete Mathematics 181 (1998), 289–294, Theorem 5"
+    relationship: "independently-proves"
+    note: >-
+      Establishes the strictly stronger theorem for all K_m-free graphs (m >= 3) on ℤ⁺.
+      Our Lean 4 formalization proves the m = 3 (triangle-free) special case stated in
+      google-deepmind/formal-conjectures via an explicit recursive triangle gadget after
+      Milliken–Taylor canonicalization and compactness.
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: ErdosProblems/895.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/895.lean"
+    type: "other"
+    location: "Erdos895.erdos_895.variants.hindman"
+    relationship: "formalizes"
+    note: >-
+      Exact formal theorem statement proved in Solution.lean (currently tagged
+      `category research open` in upstream FormalConjectures; database correction
+      proposal staged to update status to `solved` citing Łuczak–Rödl–Schoen 1998).
+    author_endorsement: "not-contacted"
+  - title: "Independent Deuber sets in graphs on the natural numbers"
+    authors:
+      - "David S. Gunderson"
+      - "Imre Leader"
+      - "Hans Jürgen Prömel"
+      - "Vojtěch Rödl"
+    id: "doi:10.1016/S0097-3165(03)00100-6"
+    type: "article"
+    location: "J. Combin. Theory Ser. A 103(2) (2003), 305–322, Section 2"
+    relationship: "background"
+    note: >-
+      Corroborates Łuczak–Rödl–Schoen (1998) Theorem 5 and generalizes independent
+      additive structures in K_m-free graphs to Deuber (m, p, c)-sets.
+    author_endorsement: "not-contacted"
+  - title: "Independent finite sums for K_m-free graphs"
+    authors:
+      - "Walter A. Deuber"
+      - "David S. Gunderson"
+      - "Neil Hindman"
+      - "Dona Strauss"
+    id: "doi:10.1006/jcta.1996.2760"
+    type: "article"
+    location: "J. Combin. Theory Ser. A 78(2) (1997), 171–198"
+    relationship: "background"
+    note: >-
+      Constructed a K_3-free graph on ℤ⁺ with no infinite independent finite-sums set
+      FS(A), disproving the infinite-dimensional variant of Hajnal's question.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/3096"
+    relationship: "independent"
+    note: >-
+      Prior Lean 4 formalization of `Erdos895.erdos_895.variants.hindman` merged on
+      2026-11-27 (`proofs/Erdos895.erdos_895.variants.hindman.lean`, handle
+      DavidLi-Waibibabo). Our formalization is an independent rediscovery and modular
+      development built atop a standalone Infinite Milliken–Taylor module.
+  - id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos895.lean"
+    relationship: "independent"
+    note: >-
+      Formalizes the base k = 2 Schur-triple case (`erdos_895` and `n >= 18`);
+      does not formalize `erdos_895.variants.hindman` or Milliken–Taylor.
+  - id: "https://github.com/leanprover-community/mathlib4/blob/v4.28.0/Mathlib/Combinatorics/Hindman.lean"
+    relationship: "builds-on"
+    note: >-
+      Builds on Mathlib's compact-semigroup idempotent-ultrafilter proof of
+      Hindman's theorem to discharge the Infinite Milliken–Taylor Theorem.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05D10"
+    - "05C55"
+    - "05C69"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed AI-assisted formalization workflow"
+      tool_setup: >-
+        Lean 4.28.0 proof synthesis across four modules (MillikenTaylor.lean,
+        TriangleGadget.lean, Compactness.lean, Solution.lean), independently verified
+        via lean4checker --fresh and cross-environment Challenge/Solution comparator checks.
+  notes: >-
+    See repository-root AI_DISCLOSURE.md for full AI contribution and human
+    oversight disclosure.
+
+status:
+  scope: >-
+    Complete, unconditional Lean 4 proof of Erdos895.erdos_895.variants.hindman
+    (triangle-free / K_3-free case for all finite k >= 0) with zero staged hypotheses
+    and a full Galvin–Glazer ultrafilter proof of the Infinite Milliken–Taylor Theorem
+    on finite subsets of ℕ. Does not formalize the general K_m-free (m >= 4) case of
+    Łuczak–Rödl–Schoen (1998) Theorem 5 or the infinite-dimensional counterexample of
+    Deuber–Gunderson–Hindman–Strauss (1997).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos895.erdos_895.variants.hindman"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Exact statement match with Erdos895.erdos_895.variants.hindman in
+    google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/895.lean).
+    Covers the m = 3 (triangle-free) case rather than the full K_m-free (m >= 3)
+    generality of Łuczak–Rödl–Schoen (1998) Theorem 5.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mack Ianni"
+  notes: >-
+    Verified independently with Lean 4.28.0 (-DwarningAsError=true -DautoImplicit=false),
+    lean4checker --fresh, cross-environment Challenge/Solution comparator check, and
+    transitive axiom audit.
+
+alignment:
+  - source: "google-deepmind/formal-conjectures FormalConjectures/ErdosProblems/895.lean (`erdos_895.variants.hindman`)"
+    declaration: "Erdos895.erdos_895.variants.hindman"
+  - source: "Łuczak–Rödl–Schoen (1998) Theorem 5 (m = 3 triangle-free special case)"
+    declaration: "Erdos895.erdos_895.variants.hindman"

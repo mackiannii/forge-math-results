@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Standalone Lean 4 Formalization of the Infinite Milliken–Taylor Theorem"
+  description: >-
+    Self-contained, reusable Lean 4.28.0 formalization of the Infinite Milliken–Taylor
+    Theorem (Milliken 1975; Taylor 1976) on ordered r-tuples of nonempty finite unions
+    of finite subsets of ℕ, proved via a Galvin–Glazer idempotent tail ultrafilter on
+    (Finset ℕ, ∪) and iterated ultrafilter quantifiers. Exports both the canonical form
+    (`MillikenTaylor.milliken_taylor_canonical`) and the relative block-subsequence
+    refinement form (`MillikenTaylor.milliken_taylor`) under standard axioms only.
+  authors:
+    - "Mack Ianni"
+  responsible_maintainers:
+    - "Mack Ianni"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Ramsey's Theorem with sums or unions"
+    authors:
+      - "Keith R. Milliken"
+    id: "doi:10.1016/0097-3165(75)90039-4"
+    type: "article"
+    location: "J. Combin. Theory Ser. A 18 (1975), 276–290"
+    relationship: "formalizes"
+    note: >-
+      Classical Infinite Milliken–Taylor Theorem for finite colorings of ordered
+      r-tuples of nonempty finite unions of block sequences in Finset ℕ.
+    author_endorsement: "n/a"
+  - title: "A canonical partition relation for finite subsets of ω"
+    authors:
+      - "Alan D. Taylor"
+    id: "doi:10.1016/0097-3165(76)90058-3"
+    type: "article"
+    location: "J. Combin. Theory Ser. A 21 (1976), 137–146"
+    relationship: "formalizes"
+    note: >-
+      Independent discovery of the Milliken–Taylor finite-unions partition theorem.
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/blob/v4.28.0/Mathlib/Combinatorics/Hindman.lean"
+    relationship: "builds-on"
+    note: >-
+      Uses Mathlib's compact-semigroup idempotent-ultrafilter infrastructure
+      (Ellis–Numakura lemma in `Mathlib.Combinatorics.Hindman`), extending from
+      1-dimensional Hindman finite sums/unions to arbitrary r-dimensional ordered
+      finite-union tuples (Milliken–Taylor).
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.LO"
+  msc2020:
+    - "05D10"
+    - "03E02"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed AI-assisted formalization workflow"
+      tool_setup: >-
+        Lean 4.28.0 formalization via Galvin–Glazer ultrafilter induction, verified
+        with lean4checker --fresh and cross-environment Challenge/Solution comparator.
+  notes: >-
+    See repository-root AI_DISCLOSURE.md for full AI contribution and human
+    oversight disclosure.
+
+status:
+  scope: >-
+    Proves the Infinite Milliken–Taylor Theorem for arbitrary finite dimension r
+    and arbitrary finite color type C (`[Fintype C]`) on `Finset ℕ`, in both
+    canonical (`milliken_taylor_canonical`) and relative block-refinement
+    (`milliken_taylor`) forms, with zero sorry and standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "MillikenTaylor.milliken_taylor_canonical"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MillikenTaylor.milliken_taylor"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Stated cleanly for ordered r-tuples `A : Fin r → Finset ℕ` of nonempty finite
+    unions (`∀ t₁ t₂, t₁ < t₂ → ∀ x ∈ A t₁, ∀ y ∈ A t₂, x < y`) rather than using
+    a separate `FIN_k` inductive wrapper; equivalent to the standard set-theoretic
+    Milliken–Taylor theorem for finite unions of finite subsets of ℕ.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mack Ianni"
+  notes: >-
+    Verified independently with Lean 4.28.0, lean4checker --fresh, cross-environment
+    Challenge/Solution comparator, and transitive axiom inspection.
+
+alignment:
+  - source: "Milliken (1975) / Taylor (1976) Infinite Milliken–Taylor Theorem (canonical form)"
+    declaration: "MillikenTaylor.milliken_taylor_canonical"
+  - source: "Milliken (1975) / Taylor (1976) relative block-subsequence refinement form"
+    declaration: "MillikenTaylor.milliken_taylor"

@@ -1,0 +1,38 @@
+name: Palomar Preflight Verification
+
+on:
+  workflow_dispatch:
+
+jobs:
+  palomar-preflight-allagan-3-5:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: allagan35001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"results/allagan-2026-lemma79-sharpness","comparator_config_path":"results/allagan-2026-lemma79-sharpness/comparator.json","formalization_metadata_path":"results/allagan-2026-lemma79-sharpness/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  palomar-preflight-milliken-taylor:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: milliken0001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"results/milliken-taylor-lean4","comparator_config_path":"results/milliken-taylor-lean4/comparator.json","formalization_metadata_path":"results/milliken-taylor-lean4/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  palomar-preflight-erdos-895:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: erdos8950001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"results/erdos-895-hindman-formalization","comparator_config_path":"results/erdos-895-hindman-formalization/comparator.json","formalization_metadata_path":"results/erdos-895-hindman-formalization/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
