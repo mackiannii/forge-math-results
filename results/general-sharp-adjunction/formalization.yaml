@@ -1,0 +1,172 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact Optimal Weighted Adjunction Constant d/(s+d-1) for All 1 <= d <= s"
+  description: >-
+    Proves in Lean 4 that the weighted hitting-set adjunction factor d/(s+d-1)
+    of Allagan et al. (arXiv:2612.00371v1, Lemma 7.9) is attained with exact
+    equality by a finite s-uniform list family for every integer pair 1 <= d <= s
+    (conditional explicitly on the published complete-host hypergraph decomposition
+    theorem of Glock-Kuhn-Lo-Osthus, Mem. AMS 284 (2023), Theorem 1.1), and
+    completely classifies Conjecture 8.3: the exponential lower bound 1 - exp(-d/s)
+    holds universally at (s, d) if and only if d <= 2.
+  authors:
+    - "Mack Ianni"
+  responsible_maintainers:
+    - "Mack Ianni"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Exact Optimal Weighted Adjunction Constant d/(s+d-1) for All 1 <= d <= s"
+    authors:
+      - "Mack Ianni"
+    type: "original-proof"
+    location: "README.md and SharpAdj/*.lean"
+    relationship: "formalizes"
+    note: >-
+      Original universal attainment construction reducing arbitrary (s, d) to
+      complete-host r-uniform F-designs, proving divisibility and blocker
+      classification in Lean 4, and establishing the exact dichotomy d <= 2 vs d >= 3.
+    author_endorsement: "participated"
+  - title: "Beyond the First Two Choice-Number Thresholds of Complete Bipartite Graphs"
+    authors:
+      - "Julian Allagan"
+      - "Benkam Bobga Jr."
+      - "Kevin Pereyra"
+      - "Fidele F. Ngwane"
+      - "Shanzhen Gao"
+    id: "arXiv:2612.00371v1"
+    type: "article"
+    location: "Lemma 7.9 and Conjecture 8.3"
+    relationship: "background"
+    note: >-
+      Establishes the universal lower bound d/(s+d-1) (passed as explicit premise
+      `lower` in `Sharp.exponential_bound_iff` and `Sharp.best_constant`) and poses
+      Conjecture 8.3.
+    author_endorsement: "not-contacted"
+  - title: "The Existence of Designs via Iterative Absorption: Hypergraph F-Designs for Arbitrary F"
+    authors:
+      - "Stefan Glock"
+      - "Daniela Kühn"
+      - "Allan Lo"
+      - "Deryk Osthus"
+    id: "arXiv:1611.06827"
+    type: "article"
+    location: "Memoirs of the American Mathematical Society 284 (2023), no. 1406, Theorem 1.1"
+    relationship: "background"
+    note: >-
+      Published but unformalized external existence theorem passed explicitly as
+      the Lean premise `Sharp.Tile.CompleteDesignExistence` (zero custom axioms).
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/the-omega-institute/trureturing/pull/38249"
+    relationship: "independent"
+    note: >-
+      First refutation of Conjecture 8.3 at s = d = 3 via an 8-list family
+      attaining ratio 5/8 = 0.625, leaving the optimal constant unresolved.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C15"
+    - "05C65"
+    - "05B05"
+    - "05D05"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed AI-assisted mathematical discovery and Lean 4 formalization"
+      tool_setup: >-
+        Lean 4.28.0 / Mathlib v4.28.0 with strict module isolation, cross-environment
+        Challenge/Solution comparator, transitive axiom audit, and lean4checker --fresh.
+  notes: >-
+    See repository-root AI_DISCLOSURE.md for full AI contribution and human
+    oversight disclosure.
+
+status:
+  scope: >-
+    Complete formalization of the unconditional comparison dichotomy `factor_dichotomy`,
+    the complete-host pattern reduction and divisibility proof `DesignInput.partitions_of_designs`,
+    the blocker classification and exact rational/real weight calculations, and the
+    conditional theorems `theorem_from_GKLO`, `indexed_counterexamples`,
+    `exponential_bound_iff`, and `best_constant`. The two published external theorems
+    (`CompleteDesignExistence` from GKLO 2023 and Lemma 7.9 from Allagan et al.) are
+    explicitly passed as Lean hypotheses rather than formalized or axiomatized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Sharp.factor_dichotomy"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Sharp.theorem_from_GKLO"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Sharp.indexed_counterexamples"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Sharp.exponential_bound_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Sharp.best_constant"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Uses explicit Lean theorem hypotheses for the complete-host case of GKLO (2023)
+    Theorem 1.1 (`Sharp.Tile.CompleteDesignExistence`) and for Allagan et al. Lemma 7.9
+    (`lower : Sharp.BoundAt s d (d / (s + d - 1))`), avoiding any custom Lean axioms.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mack Ianni"
+  notes: >-
+    Verified independently with Lean 4.28.0 (-DwarningAsError=true -DautoImplicit=false),
+    cross-environment Challenge/Solution comparator, transitive axiom audit, and
+    lean4checker --fresh Solution. External mathematical peer review not yet recorded.
+
+alignment:
+  - source: "Factor comparison dichotomy (d <= 2 vs d >= 3)"
+    declaration: "Sharp.factor_dichotomy"
+  - source: "Universal exact attainment d/(s+d-1) for 1 <= d <= s from GKLO"
+    declaration: "Sharp.theorem_from_GKLO"
+  - source: "Strict counterexamples to Conjecture 8.3 for all 3 <= d <= s"
+    declaration: "Sharp.indexed_counterexamples"
+  - source: "Complete validity classification BoundAt s d (1 - exp(-d/s)) <-> d <= 2"
+    declaration: "Sharp.exponential_bound_iff"
+  - source: "Greatest uniformly valid constant d/(s+d-1)"
+    declaration: "Sharp.best_constant"

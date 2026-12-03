@@ -91,10 +91,11 @@ def main() -> int:
                 if m:
                     violations.append(f"[{label}] {rel}: matched {m.group(0)!r}")
 
-    # Validate comparator.json files
+    # Validate comparator.json and formalization.yaml coverage across every results/* package
+    pkg_dirs = sorted(p for p in (ROOT / "results").iterdir() if p.is_dir())
     comp_files = sorted(ROOT.glob("results/*/comparator.json"))
-    if len(comp_files) != 3:
-        violations.append(f"[comparator_count] expected 3 comparator.json files, found {len(comp_files)}")
+    if len(comp_files) != len(pkg_dirs) or len(pkg_dirs) < 3:
+        violations.append(f"[comparator_count] expected {len(pkg_dirs)} comparator.json files (1 per results/* package), found {len(comp_files)}")
     for cf in comp_files:
         try:
             cfg = json.loads(cf.read_text(encoding="utf-8"))
@@ -109,8 +110,8 @@ def main() -> int:
 
     # Validate formalization.yaml files against v0.4 schema if available
     yaml_files = sorted(ROOT.glob("results/*/formalization.yaml"))
-    if len(yaml_files) != 3:
-        violations.append(f"[yaml_count] expected 3 formalization.yaml files, found {len(yaml_files)}")
+    if len(yaml_files) != len(pkg_dirs):
+        violations.append(f"[yaml_count] expected {len(pkg_dirs)} formalization.yaml files (1 per results/* package), found {len(yaml_files)}")
     schema_path = Path("/tmp/formalization_v04.schema.json")
     try:
         import yaml

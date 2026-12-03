@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Sharp.factor_dichotomy",
+    "Sharp.theorem_from_GKLO",
+    "Sharp.indexed_counterexamples",
+    "Sharp.exponential_bound_iff",
+    "Sharp.best_constant"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
