@@ -11,7 +11,7 @@
 - **Comparator Config Path:** `results/milliken-taylor-lean4/comparator.json`
 - **Metadata Path:** `results/milliken-taylor-lean4/formalization.yaml`
 - **Authorization Relationship:** `I am a responsible author or maintainer`
-- **Lean Toolchain:** `leanprover/lean4:v4.28.0` (pinned stock Mathlib `v4.28.0`, rev `8f9d9cff6bd728b17a24e163c9402775d9e6a365`)
+- **Lean Toolchain:** `leanprover/lean4:v4.36.0` (pinned stock Mathlib `v4.36.0`, rev `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`; an earlier historical revision was verified under Lean `v4.28.0`)
 - **Lean Module System Compliance (`PalomarPolicy` §2.1):** Every regular committed `.lean` file in the repository begins with `module`; `Challenge.lean` is `< 65` lines (`< 100` lines / `< 32` KiB).
 
 ## Declared Theorems Checked by Comparator

@@ -21,8 +21,8 @@ COMPARATOR_AUDIT_PASS: 2 theorem(s) verified between Challenge and Solution.
 'MillikenTaylor.milliken_taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 4. **Independent Kernel Replay:**
-   - Earlier `v4.28.0` proof (`899` jobs) passed `lean4checker --fresh Solution` (exit `0`).
-   - Upgraded `v4.36.0` proof is verified by the official `PalomarRegistry/PalomarSubmission` reusable workflow (Comparator + `lean4export` + NanoDa independent kernel checker).
+   - The current `v4.36.0` proof is verified by the official `PalomarRegistry/PalomarSubmission` reusable workflow (Comparator + `lean4export` + NanoDa independent kernel checker).
+   - An earlier historical revision targeting Lean `v4.28.0` (`899` jobs) also passed `lean4checker --fresh Solution` (exit `0`) before the upgrade to Lean `v4.36.0`.
 5. **Privacy, Hygiene, Palomar `module` & `formalization.yaml` (`v0.4`) Schema Audit (`scripts/privacy_audit.py`):**
    - `0` forbidden tokens (`sorry`, `admit`, custom `axiom`, `native_decide`, `implemented_by`, private paths, or harness references in any proof module).
    - Validated against `mathlib-initiative/formalization.yaml` `v0.4.schema.json`.
@@ -32,7 +32,7 @@ COMPARATOR_AUDIT_PASS: 2 theorem(s) verified between Challenge and Solution.
 | File | SHA-256 | Lines |
 | --- | --- | :---: |
 | `Challenge.lean` | `e329a2d2094fa511cac72cbca4a2cd5beff957440521eb4b7545ef98a0836b2d` | 56 |
-| `Solution.lean` | `7b539e2ce8cf016b5c76dcd4ffd6a0fa995255bad769f0a8cb7e841ebabef4c9` | 626 |
+| `Solution.lean` | `55d0b69b32dd37294ba893677a2e823f623ce61780326962498e3f96d99714b2` | 502 |
 | `comparator.json` | `765aee55b979bf12bd22b2841300855447e1077f8d860fb20462bbff7f4d6c74` | 14 |
 | `lakefile.toml` | `c9756b904359455e7d8d674db0505e15d19c04a8b96e00afbd94ff83e8fddb38` | 19 |
 | `lake-manifest.json` | `d783bf6f762e34a31f80bd11e8fe318afb8d644b531de4a2890d1d91e69a5030` | 96 |

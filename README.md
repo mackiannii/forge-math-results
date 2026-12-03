@@ -3,7 +3,7 @@
 Clean, standalone, independently kernel-verified Lean 4 mathematical results, manuscripts, prior-art audits, and Palomar-ready verification packages.
 
 All Lean 4 packages in this repository:
-- Target pinned stock **Lean `v4.28.0`** and stock **Mathlib `v4.28.0`** (`rev: 8f9d9cff6bd728b17a24e163c9402775d9e6a365`);
+- Target pinned stock Lean 4 and stock Mathlib (`leanprover/lean4:v4.36.0` / Mathlib `v4.36.0` `rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842` for `results/milliken-taylor-lean4`, upgraded from an earlier historical `v4.28.0` verification; `leanprover/lean4:v4.28.0` / Mathlib `v4.28.0` `rev: 8f9d9cff6bd728b17a24e163c9402775d9e6a365` for all other Lean packages);
 - Use Lean's **`module` system** on every committed `.lean` file in compliance with `PalomarRegistry/PalomarPolicy` (`CONTRIBUTING.md` §2.1);
 - Depend solely on the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) with **zero `sorry`/`admit`/`native_decide`** in any proof module;
 - Pass cross-environment `Challenge` vs. `Solution` statement verification and independent `lean4checker --fresh` kernel replay.
@@ -30,8 +30,8 @@ See [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md) for transparent AI-contribution, huma
 ## Reproducible Verification
 
 Prerequisites:
-- [elan](https://github.com/leanprover/elan) (automatically selects `leanprover/lean4:v4.28.0`)
-- [`lean4checker`](https://github.com/leanprover/lean4checker) built for Lean `v4.28.0` in `PATH` (or set `LEAN4CHECKER_BIN=/path/to/lean4checker`)
+- [elan](https://github.com/leanprover/elan) (automatically selects each package's pinned `lean-toolchain`: `v4.36.0` for `milliken-taylor-lean4`, `v4.28.0` for all other Lean packages)
+- [`lean4checker`](https://github.com/leanprover/lean4checker) built for the matching Lean toolchain in `PATH` (or set `LEAN4CHECKER_BIN=/path/to/lean4checker`)
 - Python 3.10+ (optional: `pyyaml` and `jsonschema` for `formalization.yaml` schema validation)
 
 Verify all packages end-to-end from a clean clone:

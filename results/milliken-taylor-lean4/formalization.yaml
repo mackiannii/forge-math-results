@@ -4,12 +4,14 @@ version: "v0.4"
 project:
   name: "Standalone Lean 4 Formalization of the Infinite Milliken–Taylor Theorem"
   description: >-
-    Self-contained, reusable Lean 4.28.0 formalization of the Infinite Milliken–Taylor
-    Theorem (Milliken 1975; Taylor 1976) on ordered r-tuples of nonempty finite unions
-    of finite subsets of ℕ, proved via a Galvin–Glazer idempotent tail ultrafilter on
-    (Finset ℕ, ∪) and iterated ultrafilter quantifiers. Exports both the canonical form
-    (`MillikenTaylor.milliken_taylor_canonical`) and the relative block-subsequence
-    refinement form (`MillikenTaylor.milliken_taylor`) under standard axioms only.
+    Self-contained, reusable Lean 4.36.0 (Mathlib v4.36.0) formalization of the Infinite
+    Milliken–Taylor Theorem (Milliken 1975; Taylor 1976) on ordered r-tuples of nonempty
+    finite unions of finite subsets of ℕ, proved via a Galvin–Glazer idempotent tail
+    ultrafilter on (Finset ℕ, ∪) and iterated ultrafilter quantifiers. Exports both the
+    canonical form (`MillikenTaylor.milliken_taylor_canonical`) and the relative
+    block-subsequence refinement form (`MillikenTaylor.milliken_taylor`) under standard
+    axioms only. (An earlier revision of this package was historically verified under
+    Lean 4.28.0 / Mathlib v4.28.0 before upgrading to Lean 4.36.0.)
   authors:
     - "Mack Ianni"
   responsible_maintainers:
@@ -40,7 +42,7 @@ sources:
     author_endorsement: "n/a"
 
 related_formalizations:
-  - id: "https://github.com/leanprover-community/mathlib4/blob/v4.28.0/Mathlib/Combinatorics/Hindman.lean"
+  - id: "https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Combinatorics/Hindman.lean"
     relationship: "builds-on"
     note: >-
       Uses Mathlib's compact-semigroup idempotent-ultrafilter infrastructure
@@ -61,8 +63,11 @@ automation:
     - method: "agent"
       framework: "Human-directed AI-assisted formalization workflow"
       tool_setup: >-
-        Lean 4.28.0 formalization via Galvin–Glazer ultrafilter induction, verified
-        with lean4checker --fresh and cross-environment Challenge/Solution comparator.
+        Lean 4.36.0 (Mathlib v4.36.0) formalization via Galvin–Glazer ultrafilter
+        induction, verified via cross-environment Challenge/Solution comparator,
+        transitive axiom inspection, and Palomar reusable verification workflow
+        (Comparator + lean4export + NanoDa). An earlier historical revision was also
+        verified under Lean 4.28.0 with lean4checker --fresh.
   notes: >-
     See repository-root AI_DISCLOSURE.md for full AI contribution and human
     oversight disclosure.
@@ -109,10 +114,12 @@ review:
   reviewers:
     - "Mack Ianni"
   notes: >-
-    Verified independently with Lean 4.36.0 (Mathlib v4.36.0), cross-environment
-    Challenge/Solution comparator, transitive axiom inspection, and Palomar
-    reusable verification workflow. Earlier v4.28.0 build also replayed via
-    lean4checker --fresh. No independent human mathematical review has been recorded.
+    Current commit verified independently with Lean 4.36.0 (Mathlib v4.36.0),
+    cross-environment Challenge/Solution comparator, transitive axiom inspection,
+    and the official Palomar reusable verification workflow (Comparator +
+    lean4export + NanoDa). An earlier historical revision targeting Lean 4.28.0
+    also passed lean4checker --fresh. No independent human mathematical review
+    has been recorded.
 
 alignment:
   - source: "Milliken (1975) / Taylor (1976) Infinite Milliken–Taylor Theorem (canonical form)"

@@ -1,6 +1,6 @@
 # Standalone Lean 4 Formalization of the Infinite Milliken–Taylor Theorem
 
-Reusable, zero-dependency (stock Mathlib `v4.36.0` only) Lean 4.36.0 formalization of the **Infinite Milliken–Taylor Theorem** (K. R. Milliken, *J. Combin. Theory Ser. A* 18, 1975, 276–290; A. D. Taylor, *J. Combin. Theory Ser. A* 21, 1976, 137–146).
+Reusable, zero-dependency (stock Mathlib `v4.36.0` only) Lean 4.36.0 formalization of the **Infinite Milliken–Taylor Theorem** (K. R. Milliken, *J. Combin. Theory Ser. A* 18, 1975, 276–290; A. D. Taylor, *J. Combin. Theory Ser. A* 21, 1976, 137–146). An earlier historical revision of this library was verified under Lean `v4.28.0` / Mathlib `v4.28.0` before upgrading to Lean `v4.36.0`.
 
 ## Main Public Theorems
 

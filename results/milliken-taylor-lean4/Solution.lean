@@ -126,11 +126,66 @@ private def GoodOpen (p : Ultrafilter (Finset ℕ)) (r : ℕ) (P : List (Finset 
     (U₀ : List (Finset ℕ)) (W : Finset ℕ) : Prop :=
   ∀ᶠ G in (p : Filter (Finset ℕ)), GoodClosed p r P (U₀ ++ [W ∪ G])
 
-private def ValidIdx {n j : ℕ} (S : Fin j → Finset (Fin n)) : Prop :=
+private def ValidIdx (n : ℕ) {j : ℕ} (S : Fin j → Finset ℕ) : Prop :=
   (∀ t, (S t).Nonempty) ∧
+  (∀ t, ∀ k ∈ S t, k < n) ∧
   (∀ t₁ t₂, t₁ < t₂ → ∀ a ∈ S t₁, ∀ b ∈ S t₂, a < b)
 
-private def evalIdx {n j : ℕ} (b : Fin n → Finset ℕ) (S : Fin j → Finset (Fin n)) :
+private lemma validIdx_succ_cases {n j : ℕ} {S : Fin (j + 1) → Finset ℕ}
+    (hS : ValidIdx (n + 1) S) :
+    ValidIdx n S ∨
+    (ValidIdx n (fun t : Fin j => S t.castSucc) ∧ S (Fin.last j) = {n}) ∨
+    ∃ S₁ : Fin (j + 1) → Finset ℕ,
+      ValidIdx n S₁ ∧
+      (∀ t : Fin j, S₁ t.castSucc = S t.castSucc) ∧
+      S (Fin.last j) = insert n (S₁ (Fin.last j)) := by
+  have hlt_cast : ∀ (t : Fin j), ∀ k ∈ S t.castSucc, k < n := by
+    intro t k hk
+    rcases hS.1 (Fin.last j) with ⟨a, ha⟩
+    have hka := hS.2.2 t.castSucc (Fin.last j) (Fin.castSucc_lt_last t) k hk a ha
+    have ha_lt := hS.2.1 (Fin.last j) a ha
+    omega
+  by_cases hlast : n ∈ S (Fin.last j)
+  · let Trem := (S (Fin.last j)).erase n
+    by_cases hrem : Trem.Nonempty
+    · right; right
+      let S₁ : Fin (j + 1) → Finset ℕ := Fin.lastCases Trem (fun t => S t.castSucc)
+      have hsub : ∀ t x, x ∈ S₁ t → x ∈ S t := by
+        intro t x
+        refine Fin.lastCases (motive := fun t => x ∈ S₁ t → x ∈ S t)
+          (fun h => Finset.mem_of_mem_erase (by simpa [S₁, Trem] using h))
+          (fun t' h => by simpa [S₁] using h) t
+      refine ⟨S₁, ⟨?_, ?_, fun t₁ t₂ hlt a ha b hb => hS.2.2 t₁ t₂ hlt a (hsub t₁ a ha) b (hsub t₂ b hb)⟩,
+        fun t => Fin.lastCases_castSucc t, ?_⟩
+      · intro t
+        refine Fin.lastCases (motive := fun t => (S₁ t).Nonempty) ?_ (fun t' => ?_) t
+        · simpa [S₁] using hrem
+        · simpa [S₁] using hS.1 t'.castSucc
+      · intro t k hk
+        refine Fin.lastCases (motive := fun t => k ∈ S₁ t → k < n) ?_ (fun t' hk' => ?_) t hk
+        · intro hk'
+          simp only [S₁, Fin.lastCases_last, Trem, Finset.mem_erase] at hk'
+          have := hS.2.1 (Fin.last j) k hk'.2
+          omega
+        · simp only [S₁, Fin.lastCases_castSucc] at hk'
+          exact hlt_cast t' k hk'
+      · simp only [S₁, Fin.lastCases_last, Trem]
+        exact (Finset.insert_erase hlast).symm
+    · right; left
+      refine ⟨⟨fun t => hS.1 t.castSucc, hlt_cast,
+        fun t₁ t₂ hlt => hS.2.2 t₁.castSucc t₂.castSucc hlt⟩, ?_⟩
+      have hrem_empty : Trem = ∅ := Finset.not_nonempty_iff_eq_empty.mp hrem
+      simpa [Trem, hrem_empty] using (Finset.insert_erase hlast).symm
+  · left
+    refine ⟨hS.1, fun t k hk => ?_, hS.2.2⟩
+    refine Fin.lastCases (motive := fun t => k ∈ S t → k < n)
+      ?_ (fun t' hk' => hlt_cast t' k hk') t hk
+    intro hk'
+    have hkn := hS.2.1 (Fin.last j) k hk'
+    have hne : k ≠ n := fun heq => hlast (heq ▸ hk')
+    omega
+
+private def evalIdx {j : ℕ} (b : ℕ → Finset ℕ) (S : Fin j → Finset ℕ) :
     List (Finset ℕ) :=
   List.ofFn (fun t : Fin j => (S t).biUnion b)
 
@@ -149,78 +204,65 @@ private lemma list_ofFn_snoc {α : Type*} {j : ℕ} (f : Fin (j + 1) → α) :
       omega
 
 private def Inv (p : Ultrafilter (Finset ℕ)) (r : ℕ) (P : List (Finset ℕ) → Prop)
-    (n : ℕ) (b : Fin n → Finset ℕ) : Prop :=
-  (∀ i : Fin n, (b i).Nonempty) ∧
-  (∀ i j : Fin n, i < j → BlockLt (b i) (b j)) ∧
-  (∀ (j : ℕ), j ≤ r → ∀ (S : Fin j → Finset (Fin n)), ValidIdx S →
+    (n : ℕ) (b : ℕ → Finset ℕ) : Prop :=
+  (∀ i < n, (b i).Nonempty) ∧
+  (∀ i j, i < j → j < n → BlockLt (b i) (b j)) ∧
+  (∀ (j : ℕ), j ≤ r → ∀ (S : Fin j → Finset ℕ), ValidIdx n S →
     GoodClosed p r P (evalIdx b S)) ∧
-  (∀ (j : ℕ), j + 1 ≤ r → ∀ (S : Fin (j + 1) → Finset (Fin n)), ValidIdx S →
+  (∀ (j : ℕ), j + 1 ≤ r → ∀ (S : Fin (j + 1) → Finset ℕ), ValidIdx n S →
     GoodOpen p r P
-      (List.ofFn (fun t : Fin j => (S t.castSucc).biUnion b))
+      (evalIdx b (fun t : Fin j => S t.castSucc))
       ((S (Fin.last j)).biUnion b))
 
-private def restrictFin {n : ℕ} (T : Finset (Fin (n + 1))) : Finset (Fin n) :=
-  Finset.univ.filter (fun a : Fin n => a.castSucc ∈ T)
+private lemma biUnion_update_of_lt {n : ℕ} (b : ℕ → Finset ℕ) (F T : Finset ℕ)
+    (hT : ∀ k ∈ T, k < n) :
+    T.biUnion (Function.update b n F) = T.biUnion b :=
+  Finset.biUnion_congr rfl fun k hk => Function.update_of_ne (Nat.ne_of_lt (hT k hk)) F b
 
-private lemma mem_restrictFin {n : ℕ} {T : Finset (Fin (n + 1))} {a : Fin n} :
-    a ∈ restrictFin T ↔ a.castSucc ∈ T := by
-  simp [restrictFin]
-
-private lemma restrictFin_nonempty {n : ℕ} {T : Finset (Fin (n + 1))}
-    (hT : T.Nonempty) (hlast : Fin.last n ∉ T) : (restrictFin T).Nonempty := by
-  rcases hT with ⟨c, hc⟩
-  refine Fin.lastCases ?_ (fun a ha => ⟨a, mem_restrictFin.mpr ha⟩) c hc
-  intro hmem
-  exact False.elim (hlast hmem)
-
-private lemma restrictFin_biUnion {n : ℕ} (b : Fin n → Finset ℕ) (F : Finset ℕ)
-    {T : Finset (Fin (n + 1))} (hlast : Fin.last n ∉ T) :
-    (restrictFin T).biUnion b = T.biUnion (Fin.snoc b F) := by
-  ext x
-  simp only [Finset.mem_biUnion, mem_restrictFin]
-  constructor
-  · rintro ⟨a, ha, hxa⟩
-    refine ⟨a.castSucc, ha, ?_⟩
-    simpa [Fin.snoc_castSucc] using hxa
-  · rintro ⟨c, hc, hxc⟩
-    refine Fin.lastCases ?_ (fun a ha hxa => ⟨a, ha, by simpa [Fin.snoc_castSucc] using hxa⟩) c hc hxc
-    intro hmem _
-    exact False.elim (hlast hmem)
+private lemma evalIdx_update {n j : ℕ} (b : ℕ → Finset ℕ) (F : Finset ℕ)
+    {S : Fin j → Finset ℕ} (hS : ∀ t, ∀ k ∈ S t, k < n) :
+    evalIdx (Function.update b n F) S = evalIdx b S := by
+  simp only [evalIdx]
+  congr 1
+  funext t
+  exact biUnion_update_of_lt b F (S t) (hS t)
 
 private lemma inv_zero {p : Ultrafilter (Finset ℕ)} {r : ℕ} {P : List (Finset ℕ) → Prop}
-    (hP : Large p r P) : Inv p r P 0 Fin.elim0 := by
-  refine ⟨fun i => Fin.elim0 i, fun i => Fin.elim0 i, ?_, ?_⟩
+    (hP : Large p r P) : Inv p r P 0 (fun _ => ∅) := by
+  refine ⟨fun _ h => absurd h (Nat.not_lt_zero _), fun _ _ _ h => absurd h (Nat.not_lt_zero _), ?_, ?_⟩
   · intro j _ S hS
     cases j with
-    | zero =>
-      simp only [GoodClosed, evalIdx, List.ofFn_zero, List.length_nil, Nat.sub_zero, List.nil_append]
-      exact hP
+    | zero => simpa [GoodClosed, evalIdx] using hP
     | succ j =>
-      rcases hS.1 0 with ⟨a, _⟩
-      exact Fin.elim0 a
+      rcases hS.1 0 with ⟨a, ha⟩
+      exact absurd (hS.2.1 0 a ha) (Nat.not_lt_zero _)
   · intro j _ S hS
-    rcases hS.1 0 with ⟨a, _⟩
-    exact Fin.elim0 a
+    rcases hS.1 0 with ⟨a, ha⟩
+    exact absurd (hS.2.1 0 a ha) (Nat.not_lt_zero _)
 
 private lemma inv_step {p : Ultrafilter (Finset ℕ)} {r : ℕ} {P : List (Finset ℕ) → Prop}
     (hp_tail : ∀ N : ℕ, ∀ᶠ F in (p : Filter (Finset ℕ)), F.Nonempty ∧ ∀ x ∈ F, N < x)
     (hp_idem : ∀ Q : Finset ℕ → Prop,
       (∀ᶠ F in (p : Filter (Finset ℕ)), Q F) ↔
       (∀ᶠ F in (p : Filter (Finset ℕ)), ∀ᶠ G in (p : Filter (Finset ℕ)), Q (F ∪ G)))
-    {n : ℕ} (b : Fin n → Finset ℕ) (hb : Inv p r P n b) :
-    ∃ F : Finset ℕ, Inv p r P (n + 1) (Fin.snoc b F) := by
-  have h1 : ∀ᶠ F in (p : Filter (Finset ℕ)), F.Nonempty ∧ ∀ i : Fin n, BlockLt (b i) F := by
-    let M : ℕ := (Finset.univ.biUnion b).sup id
+    {n : ℕ} (b : ℕ → Finset ℕ) (hb : Inv p r P n b) :
+    ∃ F : Finset ℕ, Inv p r P (n + 1) (Function.update b n F) := by
+  have h1 : ∀ᶠ F in (p : Filter (Finset ℕ)), F.Nonempty ∧ ∀ i < n, BlockLt (b i) F := by
+    let M : ℕ := ((Finset.range n).biUnion b).sup id
     filter_upwards [hp_tail M] with F hF
-    refine ⟨hF.1, fun i x hx y hy => ?_⟩
-    have hxM : x ≤ M := Finset.le_sup (f := id) (Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ i, hx⟩)
+    refine ⟨hF.1, fun i hi x hx y hy => ?_⟩
+    have hxM : x ≤ M := Finset.le_sup (f := id)
+      (Finset.mem_biUnion.mpr ⟨i, Finset.mem_range.mpr hi, hx⟩)
     exact lt_of_le_of_lt hxM (hF.2 y hy)
-  have h2 : ∀ᶠ F in (p : Filter (Finset ℕ)), ∀ idx : Σ j : Fin r, (Fin j.val → Finset (Fin n)),
-      ValidIdx idx.2 →
-      GoodClosed p r P (evalIdx b idx.2 ++ [F]) ∧ GoodOpen p r P (evalIdx b idx.2) F := by
+  have h2 : ∀ᶠ F in (p : Filter (Finset ℕ)),
+      ∀ idx : Σ j : Fin r, (Fin j.val → (Finset.range n).powerset),
+      let S : Fin idx.1.val → Finset ℕ := fun t => (idx.2 t).val
+      ValidIdx n S →
+      GoodClosed p r P (evalIdx b S ++ [F]) ∧ GoodOpen p r P (evalIdx b S) F := by
     rw [Filter.eventually_all]
-    rintro ⟨⟨j, hj⟩, S⟩
-    by_cases hS : ValidIdx S
+    rintro ⟨⟨j, hj⟩, Ssub⟩
+    let S : Fin j → Finset ℕ := fun t => (Ssub t).val
+    by_cases hS : ValidIdx n S
     · have hgc : GoodClosed p r P (evalIdx b S) := hb.2.2.1 j (le_of_lt hj) S hS
       have hlen : (evalIdx b S).length = j := by simp [evalIdx]
       have hsub : r - (evalIdx b S).length = (r - (j + 1)) + 1 := by omega
@@ -234,21 +276,22 @@ private lemma inv_step {p : Ultrafilter (Finset ℕ)} {r : ℕ} {P : List (Finse
         simpa [List.append_assoc] using hF
       have hQ' : ∀ᶠ F in (p : Filter (Finset ℕ)), GoodOpen p r P (evalIdx b S) F :=
         (hp_idem (fun F => GoodClosed p r P (evalIdx b S ++ [F]))).mp hQ
-      filter_upwards [hQ, hQ'] with F hF1 hF2 _
-      exact ⟨hF1, hF2⟩
+      filter_upwards [hQ, hQ'] with F hF1 hF2
+      exact fun _ => ⟨hF1, hF2⟩
     · exact Filter.Eventually.of_forall fun _ h => False.elim (hS h)
-  have h3 : ∀ᶠ F in (p : Filter (Finset ℕ)), ∀ idx : Σ j : Fin r, (Fin (j.val + 1) → Finset (Fin n)),
-      ValidIdx idx.2 →
-      GoodClosed p r P
-        (List.ofFn (fun t : Fin idx.1.val => (idx.2 t.castSucc).biUnion b) ++
-          [(idx.2 (Fin.last idx.1.val)).biUnion b ∪ F]) ∧
-      GoodOpen p r P
-        (List.ofFn (fun t : Fin idx.1.val => (idx.2 t.castSucc).biUnion b))
-        ((idx.2 (Fin.last idx.1.val)).biUnion b ∪ F) := by
+  have h3 : ∀ᶠ F in (p : Filter (Finset ℕ)),
+      ∀ idx : Σ j : Fin r, (Fin (j.val + 1) → (Finset.range n).powerset),
+      let S : Fin (idx.1.val + 1) → Finset ℕ := fun t => (idx.2 t).val
+      ValidIdx n S →
+      GoodClosed p r P (evalIdx b (fun t : Fin idx.1.val => S t.castSucc) ++
+        [(S (Fin.last idx.1.val)).biUnion b ∪ F]) ∧
+      GoodOpen p r P (evalIdx b (fun t : Fin idx.1.val => S t.castSucc))
+        ((S (Fin.last idx.1.val)).biUnion b ∪ F) := by
     rw [Filter.eventually_all]
-    rintro ⟨⟨j, hj⟩, S⟩
-    by_cases hS : ValidIdx S
-    · let U₀ := List.ofFn (fun t : Fin j => (S t.castSucc).biUnion b)
+    rintro ⟨⟨j, hj⟩, Ssub⟩
+    let S : Fin (j + 1) → Finset ℕ := fun t => (Ssub t).val
+    by_cases hS : ValidIdx n S
+    · let U₀ := evalIdx b (fun t : Fin j => S t.castSucc)
       let W := (S (Fin.last j)).biUnion b
       have hR : ∀ᶠ F in (p : Filter (Finset ℕ)), GoodClosed p r P (U₀ ++ [W ∪ F]) := hb.2.2.2 j hj S hS
       have hR' : ∀ᶠ F in (p : Filter (Finset ℕ)), GoodOpen p r P U₀ (W ∪ F) := by
@@ -257,202 +300,59 @@ private lemma inv_step {p : Ultrafilter (Finset ℕ)} {r : ℕ} {P : List (Finse
         unfold GoodOpen
         filter_upwards [hF] with G hG
         simpa [Finset.union_assoc] using hG
-      filter_upwards [hR, hR'] with F hF1 hF2 _
-      exact ⟨hF1, hF2⟩
+      filter_upwards [hR, hR'] with F hF1 hF2
+      exact fun _ => ⟨hF1, hF2⟩
     · exact Filter.Eventually.of_forall fun _ h => False.elim (hS h)
   obtain ⟨F, hF1, hF2, hF3⟩ := (h1.and (h2.and h3)).exists
+  let toSub {m : ℕ} (S : Fin m → Finset ℕ) (hS : ValidIdx n S) :
+      Fin m → (Finset.range n).powerset :=
+    fun t => ⟨S t, Finset.mem_powerset.mpr fun k hk => Finset.mem_range.mpr (hS.2.1 t k hk)⟩
   refine ⟨F, ?_, ?_, ?_, ?_⟩
-  · intro i
-    refine Fin.lastCases ?_ (fun a => ?_) i
-    · simpa [Fin.snoc_last] using hF1.1
-    · simpa [Fin.snoc_castSucc] using hb.1 a
-  · intro i j hij
-    refine Fin.lastCases ?_ (fun j' => ?_) j hij
-    · refine Fin.lastCases ?_ (fun i' => ?_) i
-      · intro hlt; exact False.elim (lt_irrefl _ hlt)
-      · intro _
-        simpa [Fin.snoc_last, Fin.snoc_castSucc] using hF1.2 i'
-    · refine Fin.lastCases ?_ (fun i' => ?_) i
-      · intro hlt
-        exact False.elim (Nat.not_lt.mpr (Nat.le_of_lt j'.isLt) hlt)
-      · intro hlt
-        simpa [Fin.snoc_castSucc] using hb.2.1 i' j' hlt
+  · intro i hi
+    rcases Nat.lt_succ_iff_lt_or_eq.mp hi with hlt | rfl
+    · simpa [Function.update_of_ne (Nat.ne_of_lt hlt)] using hb.1 i hlt
+    · simpa using hF1.1
+  · intro i j hij hjn
+    rcases Nat.lt_succ_iff_lt_or_eq.mp hjn with hlt | rfl
+    · simpa [Function.update_of_ne (Nat.ne_of_lt (lt_trans hij hlt)),
+        Function.update_of_ne (Nat.ne_of_lt hlt)] using hb.2.1 i j hij hlt
+    · simpa [Function.update_of_ne (Nat.ne_of_lt hij)] using hF1.2 i hij
   · intro m hm S hS
     cases m with
     | zero =>
-      have h0 := hb.2.2.1 0 (Nat.zero_le r) Fin.elim0 ⟨fun t => Fin.elim0 t, fun t => Fin.elim0 t⟩
+      have h0 := hb.2.2.1 0 (Nat.zero_le r) Fin.elim0
+        ⟨fun t => Fin.elim0 t, fun t => Fin.elim0 t, fun t => Fin.elim0 t⟩
       simpa [evalIdx] using h0
     | succ j =>
-      have hj : j < r := hm
-      have hnot_last : ∀ t : Fin j, Fin.last n ∉ S t.castSucc := by
-        intro t hmem
-        rcases hS.1 (Fin.last j) with ⟨a, ha⟩
-        have hlt := hS.2 t.castSucc (Fin.last j) (Fin.castSucc_lt_last t) (Fin.last n) hmem a ha
-        exact Nat.not_lt.mpr (Nat.le_of_lt_succ a.isLt) hlt
-      by_cases hlast : Fin.last n ∈ S (Fin.last j)
-      · let Trem := (S (Fin.last j)).erase (Fin.last n)
-        by_cases hrem : Trem.Nonempty
-        · have hnot_rem : Fin.last n ∉ Trem := Finset.notMem_erase _ _
-          let S₁ : Fin (j + 1) → Finset (Fin n) :=
-            Fin.lastCases (restrictFin Trem) (fun t => restrictFin (S t.castSucc))
-          have hS₁ : ValidIdx S₁ := by
-            refine ⟨?_, ?_⟩
-            · intro t
-              refine Fin.lastCases ?_ (fun t' => ?_) t
-              · simpa [S₁] using restrictFin_nonempty hrem hnot_rem
-              · simpa [S₁] using restrictFin_nonempty (hS.1 t'.castSucc) (hnot_last t')
-            · intro t₁ t₂ hlt a ha b' hb'
-              refine Fin.lastCases ?_ (fun t₂' => ?_) t₂ hlt hb'
-              · refine Fin.lastCases ?_ (fun t₁' => ?_) t₁ ha
-                · intro _ hlt _; exact False.elim (lt_irrefl _ hlt)
-                · intro ha' _ hb''
-                  simp only [S₁, Fin.lastCases_castSucc, Fin.lastCases_last, mem_restrictFin] at ha' hb''
-                  exact hS.2 t₁'.castSucc (Fin.last j) (Fin.castSucc_lt_last t₁')
-                    a.castSucc ha' b'.castSucc (Finset.mem_of_mem_erase hb'')
-              · refine Fin.lastCases ?_ (fun t₁' => ?_) t₁ ha
-                · intro _ hlt _; exact False.elim (Nat.not_lt.mpr (Nat.le_of_lt t₂'.isLt) hlt)
-                · intro ha' hlt hb''
-                  simp only [S₁, Fin.lastCases_castSucc, mem_restrictFin] at ha' hb''
-                  exact hS.2 t₁'.castSucc t₂'.castSucc hlt a.castSucc ha' b'.castSucc hb''
-          have hspec := (hF3 ⟨⟨j, hj⟩, S₁⟩ hS₁).1
-          have heq : evalIdx (Fin.snoc b F) S =
-              List.ofFn (fun t : Fin j => (S₁ t.castSucc).biUnion b) ++
-                [(S₁ (Fin.last j)).biUnion b ∪ F] := by
-            rw [evalIdx, list_ofFn_snoc]
-            congr 1
-            · congr 1
-              funext t
-              simp only [S₁, Fin.lastCases_castSucc]
-              exact (restrictFin_biUnion b F (hnot_last t)).symm
-            · congr 1
-              simp only [S₁, Fin.lastCases_last]
-              rw [restrictFin_biUnion b F hnot_rem]
-              have hT : S (Fin.last j) = insert (Fin.last n) Trem := (Finset.insert_erase hlast).symm
-              rw [hT, Finset.biUnion_insert, Fin.snoc_last, Finset.union_comm]
-          rw [heq]
-          exact hspec
-        · have hrem_empty : Trem = ∅ := Finset.not_nonempty_iff_eq_empty.mp hrem
-          have hT_eq : S (Fin.last j) = {Fin.last n} := by
-            have := (Finset.insert_erase hlast).symm
-            simpa [Trem, hrem_empty] using this
-          let S₀ : Fin j → Finset (Fin n) := fun t => restrictFin (S t.castSucc)
-          have hS₀ : ValidIdx S₀ := by
-            refine ⟨fun t => restrictFin_nonempty (hS.1 t.castSucc) (hnot_last t), ?_⟩
-            intro t₁ t₂ hlt a ha b' hb'
-            rw [mem_restrictFin] at ha hb'
-            exact hS.2 t₁.castSucc t₂.castSucc hlt a.castSucc ha b'.castSucc hb'
-          have hspec := (hF2 ⟨⟨j, hj⟩, S₀⟩ hS₀).1
-          have heq : evalIdx (Fin.snoc b F) S = evalIdx b S₀ ++ [F] := by
-            rw [evalIdx, list_ofFn_snoc]
-            congr 1
-            · unfold evalIdx
-              congr 1
-              funext t
-              exact (restrictFin_biUnion b F (hnot_last t)).symm
-            · congr 1
-              rw [hT_eq, Finset.singleton_biUnion, Fin.snoc_last]
-          rw [heq]
-          exact hspec
-      · have hnot_all : ∀ t : Fin (j + 1), Fin.last n ∉ S t := by
-          intro t
-          refine Fin.lastCases hlast hnot_last t
-        let S' : Fin (j + 1) → Finset (Fin n) := fun t => restrictFin (S t)
-        have hS' : ValidIdx S' := by
-          refine ⟨fun t => restrictFin_nonempty (hS.1 t) (hnot_all t), ?_⟩
-          intro t₁ t₂ hlt a ha b' hb'
-          rw [mem_restrictFin] at ha hb'
-          exact hS.2 t₁ t₂ hlt a.castSucc ha b'.castSucc hb'
-        have heq : evalIdx (Fin.snoc b F) S = evalIdx b S' := by
-          unfold evalIdx
-          congr 1
-          funext t
-          exact (restrictFin_biUnion b F (hnot_all t)).symm
-        rw [heq]
-        exact hb.2.2.1 (j + 1) hm S' hS'
+      rcases validIdx_succ_cases hS with hlt | ⟨hS₀, hlast⟩ | ⟨S₁, hS₁, hcast, hlast⟩
+      · rw [evalIdx_update b F hlt.2.1]
+        exact hb.2.2.1 (j + 1) hm S hlt
+      · have hspec := (hF2 ⟨⟨j, hm⟩, toSub (fun t : Fin j => S t.castSucc) hS₀⟩ hS₀).1
+        rw [evalIdx, list_ofFn_snoc, hlast, Finset.singleton_biUnion, Function.update_self]
+        rwa [show List.ofFn (fun t : Fin j => (S t.castSucc).biUnion (Function.update b n F)) =
+          evalIdx b (fun t : Fin j => S t.castSucc) from evalIdx_update b F hS₀.2.1]
+      · have hspec := (hF3 ⟨⟨j, hm⟩, toSub S₁ hS₁⟩ hS₁).1
+        rw [evalIdx, list_ofFn_snoc, hlast, Finset.biUnion_insert, Function.update_self,
+          biUnion_update_of_lt b F _ (hS₁.2.1 (Fin.last j)), Finset.union_comm]
+        have heq : List.ofFn (fun t : Fin j => (S t.castSucc).biUnion (Function.update b n F)) =
+            evalIdx b (fun t : Fin j => S₁ t.castSucc) := by
+          simp only [evalIdx]; congr 1; funext t; rw [← hcast t]
+          exact biUnion_update_of_lt b F _ (hS₁.2.1 t.castSucc)
+        rwa [heq]
   · intro j hj S hS
-    have hnot_last : ∀ t : Fin j, Fin.last n ∉ S t.castSucc := by
-      intro t hmem
-      rcases hS.1 (Fin.last j) with ⟨a, ha⟩
-      have hlt := hS.2 t.castSucc (Fin.last j) (Fin.castSucc_lt_last t) (Fin.last n) hmem a ha
-      exact Nat.not_lt.mpr (Nat.le_of_lt_succ a.isLt) hlt
-    by_cases hlast : Fin.last n ∈ S (Fin.last j)
-    · let Trem := (S (Fin.last j)).erase (Fin.last n)
-      by_cases hrem : Trem.Nonempty
-      · have hnot_rem : Fin.last n ∉ Trem := Finset.notMem_erase _ _
-        let S₁ : Fin (j + 1) → Finset (Fin n) :=
-          Fin.lastCases (restrictFin Trem) (fun t => restrictFin (S t.castSucc))
-        have hS₁ : ValidIdx S₁ := by
-          refine ⟨?_, ?_⟩
-          · intro t
-            refine Fin.lastCases ?_ (fun t' => ?_) t
-            · simpa [S₁] using restrictFin_nonempty hrem hnot_rem
-            · simpa [S₁] using restrictFin_nonempty (hS.1 t'.castSucc) (hnot_last t')
-          · intro t₁ t₂ hlt a ha b' hb'
-            refine Fin.lastCases ?_ (fun t₂' => ?_) t₂ hlt hb'
-            · refine Fin.lastCases ?_ (fun t₁' => ?_) t₁ ha
-              · intro _ hlt _; exact False.elim (lt_irrefl _ hlt)
-              · intro ha' _ hb''
-                simp only [S₁, Fin.lastCases_castSucc, Fin.lastCases_last, mem_restrictFin] at ha' hb''
-                exact hS.2 t₁'.castSucc (Fin.last j) (Fin.castSucc_lt_last t₁')
-                  a.castSucc ha' b'.castSucc (Finset.mem_of_mem_erase hb'')
-            · refine Fin.lastCases ?_ (fun t₁' => ?_) t₁ ha
-              · intro _ hlt _; exact False.elim (Nat.not_lt.mpr (Nat.le_of_lt t₂'.isLt) hlt)
-              · intro ha' hlt hb''
-                simp only [S₁, Fin.lastCases_castSucc, mem_restrictFin] at ha' hb''
-                exact hS.2 t₁'.castSucc t₂'.castSucc hlt a.castSucc ha' b'.castSucc hb''
-        have hspec := (hF3 ⟨⟨j, hj⟩, S₁⟩ hS₁).2
-        have heqU : List.ofFn (fun t : Fin j => (S t.castSucc).biUnion (Fin.snoc b F)) =
-            List.ofFn (fun t : Fin j => (S₁ t.castSucc).biUnion b) := by
-          congr 1
-          funext t
-          simp only [S₁, Fin.lastCases_castSucc]
-          exact (restrictFin_biUnion b F (hnot_last t)).symm
-        have heqW : (S (Fin.last j)).biUnion (Fin.snoc b F) = (S₁ (Fin.last j)).biUnion b ∪ F := by
-          simp only [S₁, Fin.lastCases_last]
-          rw [restrictFin_biUnion b F hnot_rem]
-          have hT : S (Fin.last j) = insert (Fin.last n) Trem := (Finset.insert_erase hlast).symm
-          rw [hT, Finset.biUnion_insert, Fin.snoc_last, Finset.union_comm]
-        rw [heqU, heqW]
-        exact hspec
-      · have hrem_empty : Trem = ∅ := Finset.not_nonempty_iff_eq_empty.mp hrem
-        have hT_eq : S (Fin.last j) = {Fin.last n} := by
-          have := (Finset.insert_erase hlast).symm
-          simpa [Trem, hrem_empty] using this
-        let S₀ : Fin j → Finset (Fin n) := fun t => restrictFin (S t.castSucc)
-        have hS₀ : ValidIdx S₀ := by
-          refine ⟨fun t => restrictFin_nonempty (hS.1 t.castSucc) (hnot_last t), ?_⟩
-          intro t₁ t₂ hlt a ha b' hb'
-          rw [mem_restrictFin] at ha hb'
-          exact hS.2 t₁.castSucc t₂.castSucc hlt a.castSucc ha b'.castSucc hb'
-        have hspec := (hF2 ⟨⟨j, hj⟩, S₀⟩ hS₀).2
-        have heqU : List.ofFn (fun t : Fin j => (S t.castSucc).biUnion (Fin.snoc b F)) =
-            evalIdx b S₀ := by
-          unfold evalIdx
-          congr 1
-          funext t
-          exact (restrictFin_biUnion b F (hnot_last t)).symm
-        have heqW : (S (Fin.last j)).biUnion (Fin.snoc b F) = F := by
-          rw [hT_eq, Finset.singleton_biUnion, Fin.snoc_last]
-        rw [heqU, heqW]
-        exact hspec
-    · have hnot_all : ∀ t : Fin (j + 1), Fin.last n ∉ S t := by
-        intro t
-        refine Fin.lastCases hlast hnot_last t
-      let S' : Fin (j + 1) → Finset (Fin n) := fun t => restrictFin (S t)
-      have hS' : ValidIdx S' := by
-        refine ⟨fun t => restrictFin_nonempty (hS.1 t) (hnot_all t), ?_⟩
-        intro t₁ t₂ hlt a ha b' hb'
-        rw [mem_restrictFin] at ha hb'
-        exact hS.2 t₁ t₂ hlt a.castSucc ha b'.castSucc hb'
-      have heqU : List.ofFn (fun t : Fin j => (S t.castSucc).biUnion (Fin.snoc b F)) =
-          List.ofFn (fun t : Fin j => (S' t.castSucc).biUnion b) := by
-        congr 1
-        funext t
-        exact (restrictFin_biUnion b F (hnot_last t)).symm
-      have heqW : (S (Fin.last j)).biUnion (Fin.snoc b F) = (S' (Fin.last j)).biUnion b :=
-        (restrictFin_biUnion b F hlast).symm
-      rw [heqU, heqW]
-      exact hb.2.2.2 j hj S' hS'
+    rcases validIdx_succ_cases hS with hlt | ⟨hS₀, hlast⟩ | ⟨S₁, hS₁, hcast, hlast⟩
+    · rw [evalIdx_update b F (fun t => hlt.2.1 t.castSucc),
+        biUnion_update_of_lt b F _ (hlt.2.1 (Fin.last j))]
+      exact hb.2.2.2 j hj S hlt
+    · have hspec := (hF2 ⟨⟨j, hj⟩, toSub (fun t : Fin j => S t.castSucc) hS₀⟩ hS₀).2
+      rwa [evalIdx_update b F hS₀.2.1, hlast, Finset.singleton_biUnion, Function.update_self]
+    · have hspec := (hF3 ⟨⟨j, hj⟩, toSub S₁ hS₁⟩ hS₁).2
+      have heq : evalIdx (Function.update b n F) (fun t : Fin j => S t.castSucc) =
+          evalIdx b (fun t : Fin j => S₁ t.castSucc) := by
+        simp only [evalIdx]; congr 1; funext t; rw [← hcast t]
+        exact biUnion_update_of_lt b F _ (hS₁.2.1 t.castSucc)
+      rwa [heq, hlast, Finset.biUnion_insert, Function.update_self,
+        biUnion_update_of_lt b F _ (hS₁.2.1 (Fin.last j)), Finset.union_comm]
 
 theorem milliken_taylor_canonical (r : ℕ) (C : Type) [Fintype C]
     (χ : (Fin r → Finset ℕ) → C) :
@@ -474,32 +374,28 @@ theorem milliken_taylor_canonical (r : ℕ) (C : Type) [Fintype C]
     exact hgen r _ (fun L => ⟨χ (evalList L), rfl⟩)
   obtain ⟨c, hc⟩ := large_exists_iff.mp hcov
   let P : List (Finset ℕ) → Prop := fun L => χ (evalList L) = c
-  let seq : ∀ n : ℕ, { b : Fin n → Finset ℕ // Inv p r P n b } := fun n =>
-    Nat.rec ⟨Fin.elim0, inv_zero hc⟩
+  let seq : ∀ n : ℕ, { b : ℕ → Finset ℕ // Inv p r P n b } := fun n =>
+    Nat.rec ⟨fun _ => ∅, inv_zero hc⟩
       (fun m prev =>
         let hstep := inv_step hp_tail hp_idem prev.val prev.property
-        ⟨Fin.snoc prev.val hstep.choose, hstep.choose_spec⟩) n
-  let B' : ℕ → Finset ℕ := fun k => (seq (k + 1)).val (Fin.last k)
-  have hseq_eq : ∀ (n : ℕ) (k : Fin n), (seq n).val k = B' k.val := by
+        ⟨Function.update prev.val m hstep.choose, hstep.choose_spec⟩) n
+  let B' : ℕ → Finset ℕ := fun k => (seq (k + 1)).val k
+  have hseq_eq : ∀ (n k : ℕ), k < n → (seq n).val k = B' k := by
     intro n
     induction n with
-    | zero => intro k; exact Fin.elim0 k
+    | zero => intro k hk; exact absurd hk (Nat.not_lt_zero _)
     | succ m ih =>
-      intro k
-      refine Fin.lastCases ?_ (fun i => ?_) k
+      intro k hk
+      rcases Nat.lt_succ_iff_lt_or_eq.mp hk with hlt | rfl
+      · simp only [seq, Function.update_of_ne (Nat.ne_of_lt hlt)]
+        exact ih k hlt
       · rfl
-      · simp only [seq, Fin.snoc_castSucc]
-        exact ih i
-  have hB'_ne : ∀ i, (B' i).Nonempty := by
-    intro i
-    have := (seq (i + 1)).property.1 (Fin.last i)
-    simpa [B'] using this
+  have hB'_ne : ∀ i, (B' i).Nonempty := fun i => (seq (i + 1)).property.1 i (Nat.lt_succ_self i)
   have hB'_ord : ∀ i j, i < j → BlockLt (B' i) (B' j) := by
     intro i j hij
-    have hlt : (⟨i, Nat.lt_trans hij (Nat.lt_succ_self j)⟩ : Fin (j + 1)) < Fin.last j := hij
-    have hord := (seq (j + 1)).property.2.1
-      ⟨i, Nat.lt_trans hij (Nat.lt_succ_self j)⟩ (Fin.last j) hlt
-    rwa [hseq_eq (j + 1) ⟨i, _⟩, hseq_eq (j + 1) (Fin.last j)] at hord
+    have hord := (seq (j + 1)).property.2.1 i j hij (Nat.lt_succ_self j)
+    rwa [hseq_eq (j + 1) i (Nat.lt_trans hij (Nat.lt_succ_self j)),
+      hseq_eq (j + 1) j (Nat.lt_succ_self j)] at hord
   refine ⟨B', c, hB'_ne, hB'_ord, ?_⟩
   intro A hA_union hA_ord
   choose S hS_ne hS_eq using hA_union
@@ -523,32 +419,12 @@ theorem milliken_taylor_canonical (r : ℕ) (C : Type) [Fintype C]
     have hle : u ≤ (Finset.univ.biUnion S).sup id :=
       Finset.le_sup (f := id) (Finset.mem_biUnion.mpr ⟨t, Finset.mem_univ t, hu⟩)
     omega
-  let Sfin : Fin r → Finset (Fin N) := fun t =>
-    Finset.univ.filter (fun k : Fin N => k.val ∈ S t)
-  have hSfin_valid : ValidIdx Sfin := by
-    refine ⟨?_, ?_⟩
-    · intro t
-      rcases hS_ne t with ⟨u, hu⟩
-      exact ⟨⟨u, hltN t u hu⟩, by simp [Sfin, hu]⟩
-    · intro t₁ t₂ hlt a ha b' hb'
-      simp only [Sfin, Finset.mem_filter, Finset.mem_univ, true_and] at ha hb'
-      exact hS_ord t₁ t₂ hlt a.val ha b'.val hb'
-  have hgc : GoodClosed p r P (evalIdx (seq N).val Sfin) :=
-    (seq N).property.2.2.1 r le_rfl Sfin hSfin_valid
-  have heval_eq : evalIdx (seq N).val Sfin = List.ofFn A := by
-    unfold evalIdx
-    congr 1
-    funext t
+  have hgc : GoodClosed p r P (evalIdx (seq N).val S) :=
+    (seq N).property.2.2.1 r le_rfl S ⟨hS_ne, hltN, hS_ord⟩
+  have heval_eq : evalIdx (seq N).val S = List.ofFn A := by
+    simp only [evalIdx]; congr 1; funext t
     rw [hS_eq t]
-    ext x
-    simp only [Finset.mem_biUnion, Sfin, Finset.mem_filter, Finset.mem_univ, true_and]
-    constructor
-    · rintro ⟨k, hk, hxk⟩
-      rw [hseq_eq N k] at hxk
-      exact ⟨k.val, hk, hxk⟩
-    · rintro ⟨u, hu, hxu⟩
-      refine ⟨⟨u, hltN t u hu⟩, hu, ?_⟩
-      rwa [hseq_eq N ⟨u, hltN t u hu⟩]
+    exact Finset.biUnion_congr rfl fun u hu => hseq_eq N u (hltN t u hu)
   rw [heval_eq] at hgc
   unfold GoodClosed at hgc
   simp only [List.length_ofFn, Nat.sub_self, Large, List.append_nil] at hgc
