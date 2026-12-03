@@ -1,0 +1,16 @@
+# GitHub Release tag: extremizer-complexity-lrat-v1
+# Full 23.9 GB (22.73 GiB) SAT/LRAT corpus: 955 .cnf, 940 .lrat, 8 .model (1,903 files total)
+# Archive sizes and member counts:
+#   lrat-corpus-non-q7.tar.zst: 638455402 bytes (608.88 MiB), 503 files
+#   lrat-corpus-q7-c0.tar.zst: 797637235 bytes (760.69 MiB), 208 files
+#   lrat-corpus-q7-c1.tar.zst: 1025207586 bytes (977.71 MiB), 368 files
+#   lrat-corpus-q7-c2.tar.zst: 769973695 bytes (734.30 MiB), 254 files
+#   lrat-corpus-q7-c3-part1.tar.zst: 821785137 bytes (783.72 MiB), 388 files
+#   lrat-corpus-q7-c3-part2.tar.zst: 851723308 bytes (812.27 MiB), 182 files
+# Verify with: grep -v "^#" RELEASE_ARCHIVES_SHA256.txt | shasum -a 256 -c -
+d0e54c9d241a4d0f74d5cee39bf0ad5851c217511a394be3757fe932fb7a8bbe  lrat-corpus-non-q7.tar.zst
+bc79f9a4c2344dafd1ed16417573760960e68740d41979f9ec0b88a89fd84ab8  lrat-corpus-q7-c0.tar.zst
+bf603d0ed5d57af80a57f08c2be3da63957f9185ca859d14c521fdfa6d5a7547  lrat-corpus-q7-c1.tar.zst
+13fdc970f576e9a16ac36e13f2c36e72b9489175220363e21d71fd74ce3e3892  lrat-corpus-q7-c2.tar.zst
+19c20a74cd78c9a64493863f28e6a07be79bf03f2b87e4088c5d92c5a055faa5  lrat-corpus-q7-c3-part1.tar.zst
+bf5f68de50ab09441d3c64303884caed442ca611866ea4db8c7f69ceb896703b  lrat-corpus-q7-c3-part2.tar.zst

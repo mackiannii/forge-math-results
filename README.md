@@ -27,6 +27,14 @@ See [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md) for transparent AI-contribution, huma
 
 ---
 
+## Certified SAT/LRAT Combinatorial Certificates
+
+| Package | Directory | Exact Supported Claim | Corpus, Proofs & Reproducibility | Verification |
+| --- | --- | --- | --- | --- |
+| **Extremizer Complexity & Exact SAT/LRAT Certification** | [`certificates/extremizer-complexity-lrat`](certificates/extremizer-complexity-lrat/) | Proves exact palette and minimum-palette list counts **$N(3, 2) = 8$ ($L = 24$ at $n_E = 8$)** and **$N(4, 2) = 7$ ($L = 35$ at $n_E = 7$, two disjoint Fano planes)**; certifies **$N(4, 4) \in [11, 18]$** (`751` LRAT proofs refuting $n_E = 10$: `37,794,627` additions, `3,110,868,933` LRAT hints, `261` unit-propagation-verified Cube-and-Conquer splits), **$N(4, 3) \in [10, 18]$**, **$N(5, 2) \in \{10, 11\}$**, and **$N(5, 5) \ge 9$**; proves the general elementary lower bound $L(s, d) \ge \max(2d + 1, d + \lceil N(s, d)/s \rceil)$ outside $(2, 2)$ and minimum-palette Steiner cases; and gives constant-list ($L = O(1)$) Conjecture 8.3 refutations covering $t \in (0, 1]$ (explicit non-GKLO bases on $(0.364221, 1]$, padded GKLO $(6, 3)$ on $(0, 0.5]$). | Accompanies [`results/general-sharp-adjunction`](results/general-sharp-adjunction/) and [`results/extremizer-rigidity`](results/extremizer-rigidity/). Git package contains mathematical encoding ([`ENCODING.md`](certificates/extremizer-complexity-lrat/ENCODING.md)), exact witnesses, pure-Python zero-trust LRAT verifier, `171` small/medium `.cnf/.lrat` pairs, and complete SHA-256 manifests (`1,903` files). Full `23.9 GB` (`4.57 GiB` compressed) LRAT corpus distributed in GitHub Release [`extremizer-complexity-lrat-v1`](https://github.com/mackiannii/forge-math-results/releases/tag/extremizer-complexity-lrat-v1). | Pure-Python `lrat_verify.py` + `audit_q7_tree.py` + 3 planted-corruption controls (`verify.sh`) |
+
+---
+
 ## Reproducible Verification
 
 Prerequisites:
@@ -51,6 +59,12 @@ bash results/milliken-taylor-lean4/verify.sh
 bash results/schrijver-sdp-critical-support/verify.sh
 bash results/erdos-600-consecutive-intervals/verify.sh
 bash results/erdos-895-hindman-formalization/verify.sh
+```
+
+Or verify the SAT/LRAT extremizer complexity certificate bundle (and optionally the full 23.9 GB GitHub Release corpus via `--full-corpus`):
+
+```bash
+bash certificates/extremizer-complexity-lrat/verify.sh
 ```
 
 ## Palomar Registry Preflight
