@@ -2,25 +2,15 @@
 version: "v0.4"
 
 project:
-  name: "Erdős #600(ii): Induced-Matching Construction, Multi-Apex Extensions, Vertex Sampling, Two-Edge Replacement, and Disproof Criteria"
+  name: "Erdős #600(ii): Induced-Matching Construction, Paid & Targeted Compression, Unconditional Obstructions, and Disproof Criteria"
   description: >-
     Unconditional Lean 4.28.0 / Mathlib v4.28.0 formalization of the induced-matching,
-    random vertex-sampling, multi-apex telescoping, and two-edge triangle replacement
-    framework for Erdős Problem #600(ii) (Erdős 1987 Problem 11): exact threshold
-    equivalence e(n, r) = F_r(n) + 1, unconditional Ruzsa–Szemerédi upper bound ρ_r(n) → 0
-    via SimpleGraph.triangle_removal, canonical neighborhood induced matchings of every
-    F_2-admissible graph, induced-matching vertex extension to F_3-admissible graphs,
-    infinitely many tail-density record orders for ρ_2, exact and proportional tail-record
-    disproof criteria for e(m, 3)/e(m, 2) → 1, contrapositive canonical degree bound on
-    F_2(n)-extremizers, finite double-counting random vertex-sampling inequality
-    F_r(n + k) * choose(n, 3) <= choose(n + k, 3) * F_r(n) for every r >= 2, generalized
-    multi-apex extension to F_{t+2}-admissible graphs with exact triangle multiplicities
-    (1 and t + 1) and exact edge count |E(G)| + 2 * t * sum |M_i|, exact +1 telescoping
-    product identity, direct sublinear r = 2 disproof without tail records, generalized
-    fixed-r multi-apex disproof from any positive fraction alpha > 0, two-edge triangle
-    replacement bound |E(G)| + 3 * Q <= F_2(n + k), and combined replacement-sampling
-    bound giving Q = o(F_2(n)) for extremizers and the 1/2-ceiling for full decompositions.
-    Zero external axioms and zero unformalized hypotheses.
+    random vertex-sampling, multi-apex telescoping, two-edge triangle replacement,
+    same-order paid compression, targeted cloning quadratic decomposition, two-population
+    degree-imbalance amplification, factor-two upper bound F_3(n) <= 2 F_2(n), and
+    unconditional lossless/gluing compression obstructions for Erdős Problem #600
+    (Erdős 1987 Problem 11). Publishes unconditional compression obstructions alongside
+    conditional disproof criteria. Zero external axioms and zero unformalized hypotheses.
   authors:
     - "Mack Ianni"
   responsible_maintainers:
@@ -32,7 +22,7 @@ sources:
     authors:
       - "Mack Ianni"
     type: "original-proof"
-    location: "Defs.lean, Asymptotics.lean, InducedMatching.lean, DisproofCriterion.lean, MultiApex.lean, Solution.lean"
+    location: "Defs.lean, Asymptotics.lean, InducedMatching.lean, DisproofCriterion.lean, MultiApex.lean, PaidCompression.lean, TargetedCompression.lean, Solution.lean"
     relationship: "other"
     note: >-
       Original unconditional formalization of canonical neighborhood induced-matching
@@ -93,16 +83,13 @@ automation:
 
 status:
   scope: >-
-    100% unconditional formalization covering all sixteen declarations in Challenge.lean:
-    e_eq_sInf_erdos600Prop, density_tendsto_zero, canonical_matching_is_induced_and_disjoint,
-    induced_matching_extension_admissible_and_card, F3_ge_of_induced_matchings,
-    exists_infinitely_many_tail_record_orders, induced_matching_disproves_part_ii,
-    induced_matching_proportional_disproof, part_ii_implies_canonical_degree_bound,
-    random_vertex_sampling_bound, multi_apex_extension_admissible_and_card,
-    telescoping_ratio_identity, sublinear_cover_disproves_part_ii_r2,
-    generalized_fixed_r_multi_apex_disproof, two_edge_triangle_replacement_bound, and
-    extremizer_multi_covered_triangles_bound. Zero external premises, zero sorrys in proof
-    modules, and standard axioms only.
+    100% unconditional formalization covering all thirty declarations in Challenge.lean
+    across Asymptotics.lean, InducedMatching.lean, DisproofCriterion.lean, MultiApex.lean,
+    PaidCompression.lean, and TargetedCompression.lean, including both conditional
+    compression/disproof criteria and unconditional obstructions (F_3(n) <= 2 F_2(n),
+    gluing bound F_2(s+1) <= 3B, lossless compression impossibility, and exact targeted
+    cloning counterexample to the uniform ceiling). Zero external premises, zero sorrys
+    in proof modules, and standard axioms only.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -238,6 +225,118 @@ status:
         - "Classical.choice"
         - "Quot.sound"
       comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.compressed_cap_one_admissible_and_card"
+      file: "PaidCompression.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.uniform_subset_cloning_admissible_and_avg"
+      file: "PaidCompression.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.paid_compression_bound"
+      file: "PaidCompression.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.lossless_compression_part_i_divergence"
+      file: "PaidCompression.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.paid_compression_part_ii_disproof"
+      file: "PaidCompression.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.paid_compression_e_part_ii_disproof"
+      file: "PaidCompression.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.targeted_cloning_quadratic_decomp"
+      file: "TargetedCompression.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.targeted_cloning_beats_uniform_ceiling_witness"
+      file: "TargetedCompression.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.two_population_imbalance_bound"
+      file: "TargetedCompression.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.two_population_five_sixteenths_bound"
+      file: "TargetedCompression.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.centered_rayleigh_cloning_bound"
+      file: "TargetedCompression.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.factor_two_upper_bound"
+      file: "TargetedCompression.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.paid_compression_gluing_lower_bound"
+      file: "TargetedCompression.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600InducedMatching.lossless_compression_forces_flat_F2"
+      file: "TargetedCompression.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
 
 fidelity:
   divergences: >-
@@ -254,7 +353,7 @@ review:
     - "Mack Ianni"
   notes: >-
     Verified independently with Lean 4.28.0 (-DwarningAsError=true -DautoImplicit=false),
-    cross-environment Challenge/Solution comparator audit (16/16 EXACT), transitive
+    cross-environment Challenge/Solution comparator audit (30/30 EXACT), transitive
     #print axioms check, and lean4checker --fresh Solution. External peer review not
     yet recorded.
 
@@ -291,3 +390,31 @@ alignment:
     declaration: "Erdos600InducedMatching.two_edge_triangle_replacement_bound"
   - source: "Combined replacement-sampling bound yielding Q = o(F_2(n)) and the 1/2-ceiling"
     declaration: "Erdos600InducedMatching.extremizer_multi_covered_triangles_bound"
+  - source: "Same-order paid compression cap-one admissibility and exact edge count"
+    declaration: "Erdos600InducedMatching.compressed_cap_one_admissible_and_card"
+  - source: "Uniform s-subset vertex cloning F_3-admissibility and exact average edge identity"
+    declaration: "Erdos600InducedMatching.uniform_subset_cloning_admissible_and_avg"
+  - source: "Same-order paid compression lower bound F_3(n) >= (m - 3B)[1 + 2s/N + s(s-1)/(N(N-1))]"
+    declaration: "Erdos600InducedMatching.paid_compression_bound"
+  - source: "Lossless compression Part (i) divergence criterion"
+    declaration: "Erdos600InducedMatching.lossless_compression_part_i_divergence"
+  - source: "Paid compression Part (ii) disproof criterion (F-form)"
+    declaration: "Erdos600InducedMatching.paid_compression_part_ii_disproof"
+  - source: "Paid compression Part (ii) disproof criterion (e-form)"
+    declaration: "Erdos600InducedMatching.paid_compression_e_part_ii_disproof"
+  - source: "Exact centered quadratic decomposition of targeted vertex cloning"
+    declaration: "Erdos600InducedMatching.targeted_cloning_quadratic_decomp"
+  - source: "Finite F_2(5)-extremizer witness beating uniform cloning ceiling and (1+p)^2 F_2(5)"
+    declaration: "Erdos600InducedMatching.targeted_cloning_beats_uniform_ceiling_witness"
+  - source: "Two-population degree-imbalance cloning lower bound"
+    declaration: "Erdos600InducedMatching.two_population_imbalance_bound"
+  - source: "Explicit finite-constant 5D^2/(16m) two-population amplification bound (C = 3/4)"
+    declaration: "Erdos600InducedMatching.two_population_five_sixteenths_bound"
+  - source: "Centered Rayleigh-quotient upper bound for targeted vertex cloning"
+    declaration: "Erdos600InducedMatching.centered_rayleigh_cloning_bound"
+  - source: "Unconditional factor-two upper bound F_3(n) <= 2 F_2(n)"
+    declaration: "Erdos600InducedMatching.factor_two_upper_bound"
+  - source: "Unconditional paid-compression gluing lower bound F_2(s+1) <= 3B (s >= 2 => B >= 1)"
+    declaration: "Erdos600InducedMatching.paid_compression_gluing_lower_bound"
+  - source: "Unconditional lossless-compression obstruction (B = 0, s >= 1 => F_2(n) <= F_2(n-s))"
+    declaration: "Erdos600InducedMatching.lossless_compression_forces_flat_F2"

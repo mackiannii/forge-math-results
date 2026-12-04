@@ -5,11 +5,13 @@ public import Asymptotics
 public import InducedMatching
 public import DisproofCriterion
 public import MultiApex
+public import PaidCompression
+public import TargetedCompression
 
 /-!
-# Solution: Complete Unconditional Formalization of Erdős #600(ii) Induced-Matching, Multi-Apex, Sampling, and Two-Edge Replacement Framework
+# Solution: Complete Unconditional Formalization of Erdős #600(ii) Induced-Matching, Multi-Apex, Sampling, Two-Edge Replacement, Paid Compression, Targeted Compression, and Unconditional Obstructions
 
-Re-exports all 16 verified definitions and theorems matching `Challenge.lean` with zero `sorry`,
+Re-exports all 30 verified definitions and theorems matching `Challenge.lean` with zero `sorry`,
 zero custom axioms, and standard Lean axioms `[propext, Classical.choice, Quot.sound]` only:
 1. `Erdos600InducedMatching.e_eq_sInf_erdos600Prop`
 2. `Erdos600InducedMatching.density_tendsto_zero`
@@ -27,4 +29,18 @@ zero custom axioms, and standard Lean axioms `[propext, Classical.choice, Quot.s
 14. `Erdos600InducedMatching.generalized_fixed_r_multi_apex_disproof`
 15. `Erdos600InducedMatching.two_edge_triangle_replacement_bound`
 16. `Erdos600InducedMatching.extremizer_multi_covered_triangles_bound`
+17. `Erdos600InducedMatching.compressed_cap_one_admissible_and_card`
+18. `Erdos600InducedMatching.uniform_subset_cloning_admissible_and_avg`
+19. `Erdos600InducedMatching.paid_compression_bound`
+20. `Erdos600InducedMatching.lossless_compression_part_i_divergence`
+21. `Erdos600InducedMatching.paid_compression_part_ii_disproof`
+22. `Erdos600InducedMatching.paid_compression_e_part_ii_disproof`
+23. `Erdos600InducedMatching.targeted_cloning_quadratic_decomp`
+24. `Erdos600InducedMatching.targeted_cloning_beats_uniform_ceiling_witness`
+25. `Erdos600InducedMatching.two_population_imbalance_bound`
+26. `Erdos600InducedMatching.two_population_five_sixteenths_bound`
+27. `Erdos600InducedMatching.centered_rayleigh_cloning_bound`
+28. `Erdos600InducedMatching.factor_two_upper_bound`
+29. `Erdos600InducedMatching.paid_compression_gluing_lower_bound`
+30. `Erdos600InducedMatching.lossless_compression_forces_flat_F2`
 -/

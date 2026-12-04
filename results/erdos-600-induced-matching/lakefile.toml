@@ -35,5 +35,13 @@ name = "MultiApex"
 leanOptions = { warningAsError = true }
 
 [[lean_lib]]
+name = "PaidCompression"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "TargetedCompression"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
 name = "Solution"
 leanOptions = { warningAsError = true }

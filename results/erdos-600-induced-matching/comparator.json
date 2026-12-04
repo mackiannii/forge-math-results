@@ -17,7 +17,21 @@
     "Erdos600InducedMatching.sublinear_cover_disproves_part_ii_r2",
     "Erdos600InducedMatching.generalized_fixed_r_multi_apex_disproof",
     "Erdos600InducedMatching.two_edge_triangle_replacement_bound",
-    "Erdos600InducedMatching.extremizer_multi_covered_triangles_bound"
+    "Erdos600InducedMatching.extremizer_multi_covered_triangles_bound",
+    "Erdos600InducedMatching.compressed_cap_one_admissible_and_card",
+    "Erdos600InducedMatching.uniform_subset_cloning_admissible_and_avg",
+    "Erdos600InducedMatching.paid_compression_bound",
+    "Erdos600InducedMatching.lossless_compression_part_i_divergence",
+    "Erdos600InducedMatching.paid_compression_part_ii_disproof",
+    "Erdos600InducedMatching.paid_compression_e_part_ii_disproof",
+    "Erdos600InducedMatching.targeted_cloning_quadratic_decomp",
+    "Erdos600InducedMatching.targeted_cloning_beats_uniform_ceiling_witness",
+    "Erdos600InducedMatching.two_population_imbalance_bound",
+    "Erdos600InducedMatching.two_population_five_sixteenths_bound",
+    "Erdos600InducedMatching.centered_rayleigh_cloning_bound",
+    "Erdos600InducedMatching.factor_two_upper_bound",
+    "Erdos600InducedMatching.paid_compression_gluing_lower_bound",
+    "Erdos600InducedMatching.lossless_compression_forces_flat_F2"
   ],
   "permitted_axioms": [
     "propext",

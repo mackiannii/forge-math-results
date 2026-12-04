@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 
@@ -326,5 +327,114 @@ lemma existsUnique_common_neighbor_of_admissible_two {n : ℕ} {G : SimpleGraph 
     exact this
 
 end Helpers
+
+section PaidCompressionDefs
+
+/-- Intact triangles of `G` completely disjoint from `S`. -/
+noncomputable def intactTriangles {V : Type} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) (S : Finset V) : Finset (Finset V) :=
+  open Classical in (G.cliqueFinset 3).filter (fun t => Disjoint t S)
+
+/-- Retained graph on `V \ S`, keeping edges belonging to an intact triangle disjoint from `S`. -/
+def retainedGraph {V : Type} (G : SimpleGraph V) (S : Finset V) :
+    SimpleGraph {v : V // v ∉ S} where
+  Adj u v := G.Adj u.1 v.1 ∧ ∃ w : {v : V // v ∉ S}, G.Adj u.1 w.1 ∧ G.Adj v.1 w.1
+  symm _ _ h := ⟨h.1.symm, h.2.imp fun _ hw => ⟨hw.2, hw.1⟩⟩
+  loopless := ⟨fun _ h => G.loopless.irrefl _ h.1⟩
+
+/-- Orphaned edges of `G` in `V \ S`: edges whose triangle in `G` has its 3rd vertex in `S`. -/
+noncomputable def orphanedEdges {V : Type} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) (S : Finset V) : Finset (Sym2 {v : V // v ∉ S}) :=
+  open Classical in
+  (Finset.univ : Finset (Sym2 {v : V // v ∉ S})).filter (fun e =>
+    Sym2.map Subtype.val e ∈ G.edgeFinset ∧
+    ∃ t ∈ G.cliqueFinset 3, Sym2.map Subtype.val e ∈ t.sym2 ∧ (t ∩ S).card = 1)
+
+/-- Full retained-plus-restored graph on `V \ S`. -/
+def compressedBaseGraph {V : Type} {k : ℕ} (G : SimpleGraph V) (S : Finset V)
+    (M : Fin k → Finset (Sym2 {v : V // v ∉ S})) : SimpleGraph {v : V // v ∉ S} where
+  Adj u v := (retainedGraph G S).Adj u v ∨ (u ≠ v ∧ ∃ i : Fin k, s(u, v) ∈ M i)
+  symm _ _ h :=
+    h.elim (fun h' => Or.inl h'.symm)
+      (fun ⟨hne, i, hi⟩ => Or.inr ⟨hne.symm, i, by rwa [Sym2.eq_swap]⟩)
+  loopless := ⟨fun _ h =>
+    h.elim (fun h' => (retainedGraph G S).loopless.irrefl _ h') (fun ⟨hne, _⟩ => hne rfl)⟩
+
+/-- Paid-compressed graph on `(V \ S) ⊕ Fin k`, extending `compressedBaseGraph G S M`
+by `k` independent apices joined to `edgeSupport (M i)`. -/
+noncomputable def compressedGraph {V : Type} [Fintype V] [DecidableEq V] {k : ℕ}
+    (G : SimpleGraph V) (S : Finset V)
+    (M : Fin k → Finset (Sym2 {v : V // v ∉ S})) :
+    SimpleGraph ({v : V // v ∉ S} ⊕ Fin k) where
+  Adj a b := open Classical in
+    match a, b with
+    | Sum.inl u, Sum.inl v => (compressedBaseGraph G S M).Adj u v
+    | Sum.inr i, Sum.inl u => u ∈ edgeSupport (M i)
+    | Sum.inl u, Sum.inr i => u ∈ edgeSupport (M i)
+    | Sum.inr _, Sum.inr _ => False
+  symm a b h := by
+    cases a <;> cases b
+    · exact h.symm
+    · exact h
+    · exact h
+    · exact h
+  loopless := ⟨fun a h => by
+    cases a
+    · exact (compressedBaseGraph G S M).loopless.irrefl _ h
+    · exact h⟩
+
+/-- Original triangles of `G` sacrificed by deleting `S` and restoring only `⋃ i, M i`. -/
+noncomputable def sacrificedTriangles {V : Type} [Fintype V] [DecidableEq V] {k : ℕ}
+    (G : SimpleGraph V) (S : Finset V)
+    (M : Fin k → Finset (Sym2 {v : V // v ∉ S})) : Finset (Finset V) :=
+  open Classical in
+  (G.cliqueFinset 3).filter (fun t =>
+    ¬ Disjoint t S ∧ ¬ ∃ i : Fin k, ∃ e ∈ M i, Sym2.map Subtype.val e ∈ t.sym2)
+
+/-- Valid paid-compression condition: each `M i` consists of orphaned edges, is an induced
+matching in `compressedBaseGraph G S M`, and the `M i` are pairwise edge-disjoint. -/
+def IsValidCompression {V : Type} [Fintype V] [DecidableEq V] {k : ℕ}
+    (G : SimpleGraph V) (S : Finset V)
+    (M : Fin k → Finset (Sym2 {v : V // v ∉ S})) : Prop :=
+  (∀ i : Fin k, M i ⊆ orphanedEdges G S) ∧
+  (∀ i : Fin k, IsInducedMatching (compressedBaseGraph G S M) (M i)) ∧
+  Pairwise (fun i j : Fin k => Disjoint (M i) (M j))
+
+/-- Projection from cloned vertex set `W ⊕ {w : W // w ∈ U}` back to `W`. -/
+def cloneProj {W : Type} {U : Finset W} : W ⊕ {w : W // w ∈ U} → W
+  | Sum.inl w => w
+  | Sum.inr w => w.1
+
+/-- Graph `H_U` obtained from `H` by duplicating every vertex in `U` once. -/
+def clonedGraph {W : Type} (H : SimpleGraph W) (U : Finset W) :
+    SimpleGraph (W ⊕ {w : W // w ∈ U}) where
+  Adj x y := H.Adj (cloneProj x) (cloneProj y)
+  symm _ _ h := h.symm
+  loopless := ⟨fun _ h => H.loopless.irrefl _ h⟩
+
+/-- Edge multiplicity `(1 + 1_{u ∈ U})(1 + 1_{v ∈ U})` under cloning `U`. -/
+def cloneEdgeWeight {W : Type} [DecidableEq W] (U : Finset W) : Sym2 W → ℕ :=
+  Sym2.lift ⟨fun u v => (1 + if u ∈ U then 1 else 0) * (1 + if v ∈ U then 1 else 0),
+    fun _ _ => mul_comm _ _⟩
+
+end PaidCompressionDefs
+
+section TargetedCompressionDefs
+
+/-- Adjacency quadratic form `∑ u, ∑ v, if H.Adj u v then x u * x v else 0`. -/
+noncomputable def quadA {W : Type} [Fintype W] (H : SimpleGraph W) (x : W → ℝ) : ℝ :=
+  open Classical in ∑ u : W, ∑ v : W, if H.Adj u v then x u * x v else 0
+
+/-- Edges of `H` with both endpoints inside `A`. -/
+noncomputable def edgesWithin {W : Type} [Fintype W] [DecidableEq W]
+    (H : SimpleGraph W) (A : Finset W) : Finset (Sym2 W) :=
+  open Classical in H.edgeFinset.filter (fun e => ∀ v ∈ e, v ∈ A)
+
+/-- Edges of `H` with one endpoint in `A₁` and one endpoint in `A₂`. -/
+noncomputable def edgesBetween {W : Type} [Fintype W] [DecidableEq W]
+    (H : SimpleGraph W) (A₁ A₂ : Finset W) : Finset (Sym2 W) :=
+  open Classical in H.edgeFinset.filter (fun e => (∃ u ∈ e, u ∈ A₁) ∧ (∃ v ∈ e, v ∈ A₂))
+
+end TargetedCompressionDefs
 
 end Erdos600InducedMatching

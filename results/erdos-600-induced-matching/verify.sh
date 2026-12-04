@@ -30,6 +30,20 @@ import Solution
 #print axioms Erdos600InducedMatching.generalized_fixed_r_multi_apex_disproof
 #print axioms Erdos600InducedMatching.two_edge_triangle_replacement_bound
 #print axioms Erdos600InducedMatching.extremizer_multi_covered_triangles_bound
+#print axioms Erdos600InducedMatching.compressed_cap_one_admissible_and_card
+#print axioms Erdos600InducedMatching.uniform_subset_cloning_admissible_and_avg
+#print axioms Erdos600InducedMatching.paid_compression_bound
+#print axioms Erdos600InducedMatching.lossless_compression_part_i_divergence
+#print axioms Erdos600InducedMatching.paid_compression_part_ii_disproof
+#print axioms Erdos600InducedMatching.paid_compression_e_part_ii_disproof
+#print axioms Erdos600InducedMatching.targeted_cloning_quadratic_decomp
+#print axioms Erdos600InducedMatching.targeted_cloning_beats_uniform_ceiling_witness
+#print axioms Erdos600InducedMatching.two_population_imbalance_bound
+#print axioms Erdos600InducedMatching.two_population_five_sixteenths_bound
+#print axioms Erdos600InducedMatching.centered_rayleigh_cloning_bound
+#print axioms Erdos600InducedMatching.factor_two_upper_bound
+#print axioms Erdos600InducedMatching.paid_compression_gluing_lower_bound
+#print axioms Erdos600InducedMatching.lossless_compression_forces_flat_F2
 EOF
 
 echo "[4/4] Running fresh independent kernel replay (lean4checker --fresh)..."
