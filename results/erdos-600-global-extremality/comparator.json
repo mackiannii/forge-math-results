@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos600GlobalExtremality.low_codegree_matching_gain",
+    "Erdos600GlobalExtremality.bounded_gap_exceptional_set",
+    "Erdos600GlobalExtremality.dyadic_doubling_bound",
+    "Erdos600GlobalExtremality.dyadic_telescoping_divergence",
+    "Erdos600GlobalExtremality.triangle_overlap_max_deg_three",
+    "Erdos600GlobalExtremality.triangle_overlap_k3_forces_k4",
+    "Erdos600GlobalExtremality.unique_sum_chord_overlay_rs",
+    "Erdos600GlobalExtremality.single_sphere_behrend_unique_sum",
+    "Erdos600GlobalExtremality.guarded_fiber_unique_sum_persistence",
+    "Erdos600GlobalExtremality.elliptic_paraboloid_3ap_free",
+    "Erdos600GlobalExtremality.elliptic_paraboloid_sum_multiplicity",
+    "Erdos600GlobalExtremality.elliptic_paraboloid_twominus_multiplicity",
+    "Erdos600GlobalExtremality.ghost_seed_101_properties"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

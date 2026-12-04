@@ -1,0 +1,240 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős #600(ii): Global Extremality Structure, Unique-Sum Chord Overlay, and Elliptic Paraboloid Theorems"
+  description: >-
+    Unconditional Lean 4.28.0 / Mathlib v4.28.0 formalization of global extremality
+    structure, unique-sum chord overlays, guarded-fiber persistence, elliptic paraboloid
+    multiplicity bounds, and the 15-element ZMod 101 Operation GHOST seed for Erdős Problem
+    #600(ii) (Erdős 1987 Problem 11): low-codegree matching gain F_3(n) - |E(G)| >= ceil(|M|/3),
+    bounded-gap exceptional vertex set |X| <= 6K, dyadic doubling 4 F_2(n) <= F_3(2n) and
+    telescoping divergence along dyadic scales, triangle-overlap graph D(H) max degree <= 3
+    and isolated K_4-component forcing from K_3, unique-sum X-Z chord overlay on RS(G, A) over
+    odd-order abelian groups, single-sphere Behrend norm-2 unique sums, guarded-fiber unique-sum
+    persistence, exact elliptic paraboloid 3-AP-freeness and (p+1)-multiplicity in P+P and
+    2P-P, and kernel-decidable Operation GHOST seed properties over ZMod 101. Zero external
+    axioms, zero native_decide, and zero sorrys in proof modules.
+  authors:
+    - "Mack Ianni"
+  responsible_maintainers:
+    - "Mack Ianni"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Global Extremality Structure, Chord Overlay, and Elliptic Paraboloid Framework for Erdős #600(ii)"
+    authors:
+      - "Mack Ianni"
+    type: "original-proof"
+    location: "Defs.lean, GlobalExtremality.lean, ChordOverlay.lean, EllipticParaboloid.lean, Solution.lean"
+    relationship: "other"
+    note: >-
+      Original unconditional formalization covering low-codegree matching gains, bounded-gap
+      exceptional sets, dyadic doubling and telescoping divergence, triangle-overlap K_4
+      isolation, unique-sum chord overlays on RS(G, A), single-sphere Behrend unique sums,
+      guarded-fiber persistence, elliptic paraboloid multiplicity theorems, and the ZMod 101
+      Operation GHOST seed.
+    author_endorsement: "participated"
+  - title: "Some problems on finite and infinite graphs"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Logic and Combinatorics (Arcata, CA, 1985), Contemp. Math. 65 (1987), Problem 11, pp. 226–227"
+    relationship: "formalizes"
+    note: >-
+      Poses the extremal triangle-multiplicity problem for F_r-admissible graphs.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/600.lean"
+    relationship: "other"
+    note: >-
+      Conjecture statement of Erdős Problem #600; this package formalizes the global
+      extremality, chord overlay, and elliptic paraboloid structural results for F_2- and
+      F_3-admissible graphs.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C35"
+    - "05C30"
+    - "05C70"
+    - "11B25"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed AI-assisted formalization workflow"
+      tool_setup: >-
+        Lean 4.28.0 / Mathlib v4.28.0 with strict module isolation (warningAsError = true,
+        autoImplicit = false), cross-environment Challenge/Solution comparator, transitive
+        axiom audit, kernel decidability without native_decide, and lean4checker --fresh
+        verification.
+  notes: >-
+    See repository-root AI_DISCLOSURE.md for full AI contribution and human
+    oversight disclosure.
+
+status:
+  scope: >-
+    100% unconditional formalization covering all thirteen declarations in Challenge.lean
+    across GlobalExtremality.lean, ChordOverlay.lean, and EllipticParaboloid.lean. Zero
+    external premises, zero native_decide, zero sorrys in proof modules, and standard axioms
+    only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos600GlobalExtremality.low_codegree_matching_gain"
+      file: "GlobalExtremality.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600GlobalExtremality.bounded_gap_exceptional_set"
+      file: "GlobalExtremality.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600GlobalExtremality.dyadic_doubling_bound"
+      file: "GlobalExtremality.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600GlobalExtremality.dyadic_telescoping_divergence"
+      file: "GlobalExtremality.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600GlobalExtremality.triangle_overlap_max_deg_three"
+      file: "GlobalExtremality.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600GlobalExtremality.triangle_overlap_k3_forces_k4"
+      file: "GlobalExtremality.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600GlobalExtremality.unique_sum_chord_overlay_rs"
+      file: "ChordOverlay.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600GlobalExtremality.single_sphere_behrend_unique_sum"
+      file: "ChordOverlay.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600GlobalExtremality.guarded_fiber_unique_sum_persistence"
+      file: "ChordOverlay.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600GlobalExtremality.elliptic_paraboloid_3ap_free"
+      file: "EllipticParaboloid.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600GlobalExtremality.elliptic_paraboloid_sum_multiplicity"
+      file: "EllipticParaboloid.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600GlobalExtremality.elliptic_paraboloid_twominus_multiplicity"
+      file: "EllipticParaboloid.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos600GlobalExtremality.ghost_seed_101_properties"
+      file: "EllipticParaboloid.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Formalized over `SimpleGraph (Fin n)` / `SimpleGraph V`, `IsAdmissibleOn r H`, `F n r`,
+    `ρ n r`, `lowCodegreeNonEdges G`, `lowCodegreeMatchingNumber G`, `triangleOverlapGraph H`,
+    `IsThreeAPFree A`, `rsChordGraph A M`, `vecNormSq`, `paraboloidSet p ε`, and
+    `ghostSeed101`. All 13 theorems are proved unconditionally from stock Mathlib v4.28.0
+    without external axioms or `native_decide`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Mack Ianni"
+  notes: >-
+    Verified independently with Lean 4.28.0 (-DwarningAsError=true -DautoImplicit=false),
+    cross-environment Challenge/Solution comparator audit (13/13 EXACT), transitive
+    #print axioms check, and lean4checker --fresh Solution. External peer review not
+    yet recorded.
+
+alignment:
+  - source: "Low-codegree non-edge matching gain and nu(L_G)/3 gap lower bound"
+    declaration: "Erdos600GlobalExtremality.low_codegree_matching_gain"
+  - source: "Bounded gap F_3(n) - F_2(n) <= K exceptional set |X| <= 6K"
+    declaration: "Erdos600GlobalExtremality.bounded_gap_exceptional_set"
+  - source: "Dyadic doubling 4 F_2(n) <= F_3(2n) and weighted dyadic telescoping"
+    declaration: "Erdos600GlobalExtremality.dyadic_doubling_bound"
+  - source: "Product and relative-excess sum divergence along dyadic scales when rho_2(2^k m) -> 0"
+    declaration: "Erdos600GlobalExtremality.dyadic_telescoping_divergence"
+  - source: "Max degree <= 3 in triangle-overlap graph D(H) for F_3-admissible graphs"
+    declaration: "Erdos600GlobalExtremality.triangle_overlap_max_deg_three"
+  - source: "Any K_3 in triangle-overlap graph D(H) lies in an isolated K_4-component"
+    declaration: "Erdos600GlobalExtremality.triangle_overlap_k3_forces_k4"
+  - source: "Unique-sum X-Z chord overlay on RS(G, A) over odd-order abelian groups"
+    declaration: "Erdos600GlobalExtremality.unique_sum_chord_overlay_rs"
+  - source: "Single-sphere Behrend norm-2 unique sum property on Z^d"
+    declaration: "Erdos600GlobalExtremality.single_sphere_behrend_unique_sum"
+  - source: "Guarded-fiber persistence of unique sums from 3-AP-free base B to ZMod p"
+    declaration: "Erdos600GlobalExtremality.guarded_fiber_unique_sum_persistence"
+  - source: "Elliptic paraboloid P_p 3-AP-freeness and cardinality p^2"
+    declaration: "Erdos600GlobalExtremality.elliptic_paraboloid_3ap_free"
+  - source: "Exact (p + 1) sum multiplicity r_{P_p + P_p}(w) outside 2 P_p"
+    declaration: "Erdos600GlobalExtremality.elliptic_paraboloid_sum_multiplicity"
+  - source: "Exact (p + 1) multiplicity r_{2 P_p - P_p}(w) outside P_p"
+    declaration: "Erdos600GlobalExtremality.elliptic_paraboloid_twominus_multiplicity"
+  - source: "Concrete 15-element ZMod 101 Operation GHOST seed properties (kernel decide)"
+    declaration: "Erdos600GlobalExtremality.ghost_seed_101_properties"
