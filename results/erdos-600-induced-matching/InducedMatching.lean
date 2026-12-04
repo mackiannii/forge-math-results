@@ -27,7 +27,7 @@ section InducedMatchingHelpers
 
 open Classical
 
-private lemma exists_adj_of_mem_edge {V : Type} [Fintype V] [DecidableEq V]
+lemma exists_adj_of_mem_edge {V : Type} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} {e : Sym2 V} {u : V} (he : e ∈ G.edgeFinset) (hu : u ∈ e) :
     ∃ w : V, e = s(u, w) ∧ G.Adj u w := by
   induction e using Sym2.ind with | _ a b =>
@@ -164,14 +164,14 @@ section ExtensionConstruction
 
 open Classical
 
-private lemma castAdd_ne_natAdd {n k : ℕ} (u : Fin n) (i : Fin k) :
+lemma castAdd_ne_natAdd {n k : ℕ} (u : Fin n) (i : Fin k) :
     Fin.castAdd k u ≠ Fin.natAdd n i := by
   intro h
   have hv := congrArg Fin.val h
   simp only [Fin.val_castAdd, Fin.val_natAdd] at hv
   omega
 
-private lemma fin_add_cases {n k : ℕ} (a : Fin (n + k)) :
+lemma fin_add_cases {n k : ℕ} (a : Fin (n + k)) :
     (∃ u : Fin n, a = Fin.castAdd k u) ∨ (∃ i : Fin k, a = Fin.natAdd n i) := by
   by_cases h : a.val < n
   · exact Or.inl ⟨⟨a.val, h⟩, Fin.ext rfl⟩
@@ -179,7 +179,7 @@ private lemma fin_add_cases {n k : ℕ} (a : Fin (n + k)) :
     simp only [Fin.val_natAdd]
     omega
 
-private lemma ext_adj_castAdd_castAdd {n k : ℕ} (G : SimpleGraph (Fin n))
+lemma ext_adj_castAdd_castAdd {n k : ℕ} (G : SimpleGraph (Fin n))
     (M : Fin k → Finset (Sym2 (Fin n))) (u v : Fin n) :
     (inducedMatchingExtension G M).Adj (Fin.castAdd k u) (Fin.castAdd k v) ↔ G.Adj u v := by
   constructor
@@ -191,7 +191,7 @@ private lemma ext_adj_castAdd_castAdd {n k : ℕ} (G : SimpleGraph (Fin n))
   · intro huv
     exact Or.inl ⟨u, v, rfl, rfl, huv⟩
 
-private lemma ext_adj_natAdd_castAdd {n k : ℕ} (G : SimpleGraph (Fin n))
+lemma ext_adj_natAdd_castAdd {n k : ℕ} (G : SimpleGraph (Fin n))
     (M : Fin k → Finset (Sym2 (Fin n))) (i : Fin k) (u : Fin n) :
     (inducedMatchingExtension G M).Adj (Fin.natAdd n i) (Fin.castAdd k u) ↔
       u ∈ edgeSupport (M i) := by
@@ -204,19 +204,180 @@ private lemma ext_adj_natAdd_castAdd {n k : ℕ} (G : SimpleGraph (Fin n))
   · intro hu
     exact Or.inr (Or.inl ⟨i, u, rfl, rfl, hu⟩)
 
-private lemma ext_adj_castAdd_natAdd {n k : ℕ} (G : SimpleGraph (Fin n))
+lemma ext_adj_castAdd_natAdd {n k : ℕ} (G : SimpleGraph (Fin n))
     (M : Fin k → Finset (Sym2 (Fin n))) (u : Fin n) (i : Fin k) :
     (inducedMatchingExtension G M).Adj (Fin.castAdd k u) (Fin.natAdd n i) ↔
       u ∈ edgeSupport (M i) := by
   rw [SimpleGraph.adj_comm, ext_adj_natAdd_castAdd]
 
-private lemma not_ext_adj_natAdd_natAdd {n k : ℕ} (G : SimpleGraph (Fin n))
+lemma not_ext_adj_natAdd_natAdd {n k : ℕ} (G : SimpleGraph (Fin n))
     (M : Fin k → Finset (Sym2 (Fin n))) (i j : Fin k) :
     ¬ (inducedMatchingExtension G M).Adj (Fin.natAdd n i) (Fin.natAdd n j) := by
   rintro (⟨u, _, h1, -, -⟩ | ⟨_, u, -, h2, -⟩ | ⟨_, u, h1, -, -⟩)
   · exact castAdd_ne_natAdd u i h1.symm
   · exact castAdd_ne_natAdd u j h2.symm
   · exact castAdd_ne_natAdd u i h1.symm
+
+/-- Every new edge in `inducedMatchingExtension G M` lies in a unique triangle whenever
+`M i` is an induced matching of `G` (requiring no admissibility hypothesis on `G`). -/
+lemma new_edge_triangles_eq_one_of_inducedMatching {n k : ℕ}
+    (G : SimpleGraph (Fin n)) (M : Fin k → Finset (Sym2 (Fin n)))
+    (hM : ∀ i : Fin k, IsInducedMatching G (M i))
+    (i : Fin k) (u : Fin n) (hu : u ∈ edgeSupport (M i)) :
+    (trianglesContaining (inducedMatchingExtension G M)
+      s(Fin.natAdd n i, Fin.castAdd k u)).card = 1 := by
+  set G' := inducedMatchingExtension G M
+  have hadj : G'.Adj (Fin.natAdd n i) (Fin.castAdd k u) :=
+    (ext_adj_natAdd_castAdd G M i u).2 hu
+  obtain ⟨e₀, he₀, hu_e₀⟩ := mem_edgeSupport_iff.1 hu
+  obtain ⟨w₀, rfl, huw₀⟩ := exists_adj_of_mem_edge ((hM i).1 he₀) hu_e₀
+  have hw₀_supp : w₀ ∈ edgeSupport (M i) :=
+    mem_edgeSupport_iff.2 ⟨s(u, w₀), he₀, Sym2.mem_iff.2 (Or.inr rfl)⟩
+  have hCommon :
+      Finset.univ.filter (fun z : Fin (n + k) =>
+        G'.Adj (Fin.natAdd n i) z ∧ G'.Adj (Fin.castAdd k u) z) =
+      {Fin.castAdd k w₀} := by
+    ext z
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+    rcases fin_add_cases z with ⟨w, rfl⟩ | ⟨j, rfl⟩
+    · rw [ext_adj_natAdd_castAdd, ext_adj_castAdd_castAdd]
+      constructor
+      · rintro ⟨hw_supp, huw⟩
+        have hmem : s(u, w) ∈ M i := (hM i).2.2 u hu w hw_supp huw
+        have heq : s(u, w) = s(u, w₀) :=
+          (hM i).2.1 u s(u, w) hmem s(u, w₀) he₀
+            (Sym2.mem_iff.2 (Or.inl rfl)) (Sym2.mem_iff.2 (Or.inl rfl))
+        rcases Sym2.eq_iff.1 heq with ⟨-, rfl⟩ | ⟨h1, -⟩
+        · rfl
+        · exact absurd h1 huw₀.ne
+      · intro h
+        have hw_eq : w = w₀ := Fin.castAdd_injective n k h
+        subst hw_eq
+        exact ⟨hw₀_supp, huw₀⟩
+    · constructor
+      · rintro ⟨h, -⟩
+        exact absurd h (not_ext_adj_natAdd_natAdd G M i j)
+      · intro h
+        exact absurd h.symm (castAdd_ne_natAdd w₀ j)
+  rw [card_trianglesContaining_eq_card_commonNeighbors G' hadj, hCommon, Finset.card_singleton]
+
+/-- Exact edge count of `inducedMatchingExtension G M` for any graph `G` and any family
+of matchings `M i` in `G`. -/
+lemma card_edgeFinset_inducedMatchingExtension {n k : ℕ}
+    (G : SimpleGraph (Fin n)) (M : Fin k → Finset (Sym2 (Fin n)))
+    (hM : ∀ i : Fin k, IsInducedMatching G (M i)) :
+    (inducedMatchingExtension G M).edgeFinset.card =
+      G.edgeFinset.card + 2 * ∑ i : Fin k, (M i).card := by
+  set G' := inducedMatchingExtension G M
+  let castEmb : Sym2 (Fin n) ↪ Sym2 (Fin (n + k)) :=
+    ⟨Sym2.map (Fin.castAdd k), Sym2.map.injective (Fin.castAdd_injective n k)⟩
+  let oldEdges : Finset (Sym2 (Fin (n + k))) := G.edgeFinset.map castEmb
+  let newEdgesOf : Fin k → Finset (Sym2 (Fin (n + k))) :=
+    fun i => (edgeSupport (M i)).image (fun u => s(Fin.natAdd n i, Fin.castAdd k u))
+  let newEdges : Finset (Sym2 (Fin (n + k))) := Finset.univ.biUnion newEdgesOf
+  have hEdgeEq : G'.edgeFinset = oldEdges ∪ newEdges := by
+    ext e'
+    induction e' using Sym2.ind with | _ a b =>
+    simp only [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet, Finset.mem_union,
+      Finset.mem_map, Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_image,
+      oldEdges, newEdges, newEdgesOf, castEmb, Function.Embedding.coeFn_mk]
+    rcases fin_add_cases a with ⟨u, rfl⟩ | ⟨i, rfl⟩ <;>
+      rcases fin_add_cases b with ⟨v, rfl⟩ | ⟨j, rfl⟩
+    · rw [ext_adj_castAdd_castAdd]
+      constructor
+      · intro huv
+        exact Or.inl ⟨s(u, v), by simpa [SimpleGraph.mem_edgeFinset] using huv, rfl⟩
+      · rintro (⟨e₀, he₀, heq⟩ | ⟨i, w, -, heq⟩)
+        · induction e₀ using Sym2.ind with | _ x y =>
+          have hxy : G.Adj x y := by simpa [SimpleGraph.mem_edgeFinset] using he₀
+          change s(Fin.castAdd k x, Fin.castAdd k y) = s(Fin.castAdd k u, Fin.castAdd k v) at heq
+          rcases Sym2.eq_iff.1 heq with ⟨hx, hy⟩ | ⟨hx, hy⟩
+          · rw [← Fin.castAdd_injective n k hx, ← Fin.castAdd_injective n k hy]; exact hxy
+          · rw [← Fin.castAdd_injective n k hx, ← Fin.castAdd_injective n k hy]; exact hxy.symm
+        · rcases Sym2.eq_iff.1 heq with ⟨h1, -⟩ | ⟨h1, -⟩
+          · exact absurd h1.symm (castAdd_ne_natAdd u i)
+          · exact absurd h1.symm (castAdd_ne_natAdd v i)
+    · rw [ext_adj_castAdd_natAdd]
+      constructor
+      · intro hu
+        exact Or.inr ⟨j, u, hu, Sym2.eq_swap⟩
+      · rintro (⟨e₀, -, heq⟩ | ⟨i, w, hw, heq⟩)
+        · induction e₀ using Sym2.ind with | _ x y =>
+          change s(Fin.castAdd k x, Fin.castAdd k y) = s(Fin.castAdd k u, Fin.natAdd n j) at heq
+          rcases Sym2.eq_iff.1 heq with ⟨-, h2⟩ | ⟨h1, -⟩
+          · exact absurd h2 (castAdd_ne_natAdd y j)
+          · exact absurd h1 (castAdd_ne_natAdd x j)
+        · rcases Sym2.eq_iff.1 heq with ⟨h1, -⟩ | ⟨h1, h2⟩
+          · exact absurd h1.symm (castAdd_ne_natAdd u i)
+          · rw [← Fin.natAdd_injective k n h1, ← Fin.castAdd_injective n k h2]
+            exact hw
+    · rw [ext_adj_natAdd_castAdd]
+      constructor
+      · intro hv
+        exact Or.inr ⟨i, v, hv, rfl⟩
+      · rintro (⟨e₀, -, heq⟩ | ⟨j, w, hw, heq⟩)
+        · induction e₀ using Sym2.ind with | _ x y =>
+          change s(Fin.castAdd k x, Fin.castAdd k y) = s(Fin.natAdd n i, Fin.castAdd k v) at heq
+          rcases Sym2.eq_iff.1 heq with ⟨h1, -⟩ | ⟨-, h2⟩
+          · exact absurd h1 (castAdd_ne_natAdd x i)
+          · exact absurd h2 (castAdd_ne_natAdd y i)
+        · rcases Sym2.eq_iff.1 heq with ⟨h1, h2⟩ | ⟨-, h2⟩
+          · rw [← Fin.natAdd_injective k n h1, ← Fin.castAdd_injective n k h2]
+            exact hw
+          · exact absurd h2 (castAdd_ne_natAdd w i)
+    · constructor
+      · intro h
+        exact absurd h (not_ext_adj_natAdd_natAdd G M i j)
+      · rintro (⟨e₀, -, heq⟩ | ⟨r, w, -, heq⟩)
+        · induction e₀ using Sym2.ind with | _ x y =>
+          change s(Fin.castAdd k x, Fin.castAdd k y) = s(Fin.natAdd n i, Fin.natAdd n j) at heq
+          rcases Sym2.eq_iff.1 heq with ⟨h1, -⟩ | ⟨h1, -⟩
+          · exact absurd h1 (castAdd_ne_natAdd x i)
+          · exact absurd h1 (castAdd_ne_natAdd x j)
+        · rcases Sym2.eq_iff.1 heq with ⟨-, h2⟩ | ⟨-, h2⟩
+          · exact absurd h2 (castAdd_ne_natAdd w j)
+          · exact absurd h2 (castAdd_ne_natAdd w i)
+  have hDisjOldNew : Disjoint oldEdges newEdges := by
+    rw [Finset.disjoint_left]
+    intro e' heOld heNew
+    simp only [oldEdges, Finset.mem_map, castEmb, Function.Embedding.coeFn_mk] at heOld
+    simp only [newEdges, newEdgesOf, Finset.mem_biUnion, Finset.mem_univ, true_and,
+      Finset.mem_image] at heNew
+    obtain ⟨e₀, -, rfl⟩ := heOld
+    obtain ⟨i, w, -, heq⟩ := heNew
+    induction e₀ using Sym2.ind with | _ x y =>
+    change s(Fin.natAdd n i, Fin.castAdd k w) = s(Fin.castAdd k x, Fin.castAdd k y) at heq
+    rcases Sym2.eq_iff.1 heq with ⟨h1, -⟩ | ⟨h1, -⟩
+    · exact castAdd_ne_natAdd x i h1.symm
+    · exact castAdd_ne_natAdd y i h1.symm
+  have hPairNew : ((Finset.univ : Finset (Fin k)) : Set (Fin k)).PairwiseDisjoint newEdgesOf := by
+    intro i _ j _ hij
+    show Disjoint (newEdgesOf i) (newEdgesOf j)
+    rw [Finset.disjoint_left]
+    intro e' hei hej
+    simp only [newEdgesOf, Finset.mem_image] at hei hej
+    obtain ⟨u, -, rfl⟩ := hei
+    obtain ⟨v, -, heq⟩ := hej
+    rcases Sym2.eq_iff.1 heq with ⟨h1, -⟩ | ⟨h1, -⟩
+    · exact hij (Fin.natAdd_injective k n h1).symm
+    · exact castAdd_ne_natAdd u j h1.symm
+  have hNewCard : ∀ i : Fin k, (newEdgesOf i).card = 2 * (M i).card := by
+    intro i
+    have hinj : Function.Injective (fun u : Fin n => s(Fin.natAdd n i, Fin.castAdd k u)) := by
+      intro u v huv
+      rcases Sym2.eq_iff.1 huv with ⟨-, h2⟩ | ⟨h1, -⟩
+      · exact Fin.castAdd_injective n k h2
+      · exact absurd h1.symm (castAdd_ne_natAdd v i)
+    rw [Finset.card_image_of_injective _ hinj,
+      card_edgeSupport_of_matching (hM i).1 (hM i).2.1]
+  rw [hEdgeEq, Finset.card_union_of_disjoint hDisjOldNew, Finset.card_map,
+    Finset.card_biUnion hPairNew]
+  calc G.edgeFinset.card + ∑ i : Fin k, (newEdgesOf i).card
+      = G.edgeFinset.card + ∑ i : Fin k, 2 * (M i).card := by
+        congr 1
+        exact Finset.sum_congr rfl (fun i _ => hNewCard i)
+    _ = G.edgeFinset.card + 2 * ∑ i : Fin k, (M i).card := by
+        rw [Finset.mul_sum]
 
 /-- Induced-matching extension has exact triangle multiplicities `1` and `2`, is `F_3`-admissible,
 and adds exactly `2 * ∑ |M_i|` edges. -/
@@ -233,43 +394,10 @@ theorem induced_matching_extension_admissible_and_card {n k : ℕ}
         if ∃ i : Fin k, e ∈ M i then 2 else 1) ∧
     Admissible G' 3 ∧
     G'.edgeFinset.card = G.edgeFinset.card + 2 * ∑ i : Fin k, (M i).card := by
-  set G' := inducedMatchingExtension G M with hG'_def
+  set G' := inducedMatchingExtension G M
   have hNewTri : ∀ (i : Fin k) (u : Fin n), u ∈ edgeSupport (M i) →
-      (trianglesContaining G' s(Fin.natAdd n i, Fin.castAdd k u)).card = 1 := by
-    intro i u hu
-    have hadj : G'.Adj (Fin.natAdd n i) (Fin.castAdd k u) :=
-      (ext_adj_natAdd_castAdd G M i u).2 hu
-    obtain ⟨e₀, he₀, hu_e₀⟩ := mem_edgeSupport_iff.1 hu
-    obtain ⟨w₀, rfl, huw₀⟩ := exists_adj_of_mem_edge ((hM i).1 he₀) hu_e₀
-    have hw₀_supp : w₀ ∈ edgeSupport (M i) :=
-      mem_edgeSupport_iff.2 ⟨s(u, w₀), he₀, Sym2.mem_iff.2 (Or.inr rfl)⟩
-    have hCommon :
-        Finset.univ.filter (fun z : Fin (n + k) =>
-          G'.Adj (Fin.natAdd n i) z ∧ G'.Adj (Fin.castAdd k u) z) =
-        {Fin.castAdd k w₀} := by
-      ext z
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
-      rcases fin_add_cases z with ⟨w, rfl⟩ | ⟨j, rfl⟩
-      · rw [ext_adj_natAdd_castAdd, ext_adj_castAdd_castAdd]
-        constructor
-        · rintro ⟨hw_supp, huw⟩
-          have hmem : s(u, w) ∈ M i := (hM i).2.2 u hu w hw_supp huw
-          have heq : s(u, w) = s(u, w₀) :=
-            (hM i).2.1 u s(u, w) hmem s(u, w₀) he₀
-              (Sym2.mem_iff.2 (Or.inl rfl)) (Sym2.mem_iff.2 (Or.inl rfl))
-          rcases Sym2.eq_iff.1 heq with ⟨-, rfl⟩ | ⟨h1, -⟩
-          · rfl
-          · exact absurd h1 huw₀.ne
-        · intro h
-          have hw_eq : w = w₀ := Fin.castAdd_injective n k h
-          subst hw_eq
-          exact ⟨hw₀_supp, huw₀⟩
-      · constructor
-        · rintro ⟨h, -⟩
-          exact absurd h (not_ext_adj_natAdd_natAdd G M i j)
-        · intro h
-          exact absurd h.symm (castAdd_ne_natAdd w₀ j)
-    rw [card_trianglesContaining_eq_card_commonNeighbors G' hadj, hCommon, Finset.card_singleton]
+      (trianglesContaining G' s(Fin.natAdd n i, Fin.castAdd k u)).card = 1 :=
+    new_edge_triangles_eq_one_of_inducedMatching G M hM
   have hOldTri : ∀ e ∈ G.edgeFinset,
       (trianglesContaining G' (Sym2.map (Fin.castAdd k) e)).card =
         if ∃ i : Fin k, e ∈ M i then 2 else 1 := by
@@ -361,117 +489,7 @@ theorem induced_matching_extension_admissible_and_card {n k : ℕ}
   have hAdm' : Admissible G' 3 := by
     refine ⟨fun e' he' => Finset.card_pos.1 (by have := (hTriBounds e' he').1; omega),
       fun e' he' => (hTriBounds e' he').2⟩
-  have hCard : G'.edgeFinset.card = G.edgeFinset.card + 2 * ∑ i : Fin k, (M i).card := by
-    let castEmb : Sym2 (Fin n) ↪ Sym2 (Fin (n + k)) :=
-      ⟨Sym2.map (Fin.castAdd k), Sym2.map.injective (Fin.castAdd_injective n k)⟩
-    let oldEdges : Finset (Sym2 (Fin (n + k))) := G.edgeFinset.map castEmb
-    let newEdgesOf : Fin k → Finset (Sym2 (Fin (n + k))) :=
-      fun i => (edgeSupport (M i)).image (fun u => s(Fin.natAdd n i, Fin.castAdd k u))
-    let newEdges : Finset (Sym2 (Fin (n + k))) := Finset.univ.biUnion newEdgesOf
-    have hEdgeEq : G'.edgeFinset = oldEdges ∪ newEdges := by
-      ext e'
-      induction e' using Sym2.ind with | _ a b =>
-      simp only [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet, Finset.mem_union,
-        Finset.mem_map, Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_image,
-        oldEdges, newEdges, newEdgesOf, castEmb, Function.Embedding.coeFn_mk]
-      rcases fin_add_cases a with ⟨u, rfl⟩ | ⟨i, rfl⟩ <;>
-        rcases fin_add_cases b with ⟨v, rfl⟩ | ⟨j, rfl⟩
-      · rw [ext_adj_castAdd_castAdd]
-        constructor
-        · intro huv
-          exact Or.inl ⟨s(u, v), by simpa [SimpleGraph.mem_edgeFinset] using huv, rfl⟩
-        · rintro (⟨e₀, he₀, heq⟩ | ⟨i, w, -, heq⟩)
-          · induction e₀ using Sym2.ind with | _ x y =>
-            have hxy : G.Adj x y := by simpa [SimpleGraph.mem_edgeFinset] using he₀
-            change s(Fin.castAdd k x, Fin.castAdd k y) = s(Fin.castAdd k u, Fin.castAdd k v) at heq
-            rcases Sym2.eq_iff.1 heq with ⟨hx, hy⟩ | ⟨hx, hy⟩
-            · rw [← Fin.castAdd_injective n k hx, ← Fin.castAdd_injective n k hy]; exact hxy
-            · rw [← Fin.castAdd_injective n k hx, ← Fin.castAdd_injective n k hy]; exact hxy.symm
-          · rcases Sym2.eq_iff.1 heq with ⟨h1, -⟩ | ⟨h1, -⟩
-            · exact absurd h1.symm (castAdd_ne_natAdd u i)
-            · exact absurd h1.symm (castAdd_ne_natAdd v i)
-      · rw [ext_adj_castAdd_natAdd]
-        constructor
-        · intro hu
-          exact Or.inr ⟨j, u, hu, Sym2.eq_swap⟩
-        · rintro (⟨e₀, -, heq⟩ | ⟨i, w, hw, heq⟩)
-          · induction e₀ using Sym2.ind with | _ x y =>
-            change s(Fin.castAdd k x, Fin.castAdd k y) = s(Fin.castAdd k u, Fin.natAdd n j) at heq
-            rcases Sym2.eq_iff.1 heq with ⟨-, h2⟩ | ⟨h1, -⟩
-            · exact absurd h2 (castAdd_ne_natAdd y j)
-            · exact absurd h1 (castAdd_ne_natAdd x j)
-          · rcases Sym2.eq_iff.1 heq with ⟨h1, -⟩ | ⟨h1, h2⟩
-            · exact absurd h1.symm (castAdd_ne_natAdd u i)
-            · rw [← Fin.natAdd_injective k n h1, ← Fin.castAdd_injective n k h2]
-              exact hw
-      · rw [ext_adj_natAdd_castAdd]
-        constructor
-        · intro hv
-          exact Or.inr ⟨i, v, hv, rfl⟩
-        · rintro (⟨e₀, -, heq⟩ | ⟨j, w, hw, heq⟩)
-          · induction e₀ using Sym2.ind with | _ x y =>
-            change s(Fin.castAdd k x, Fin.castAdd k y) = s(Fin.natAdd n i, Fin.castAdd k v) at heq
-            rcases Sym2.eq_iff.1 heq with ⟨h1, -⟩ | ⟨-, h2⟩
-            · exact absurd h1 (castAdd_ne_natAdd x i)
-            · exact absurd h2 (castAdd_ne_natAdd y i)
-          · rcases Sym2.eq_iff.1 heq with ⟨h1, h2⟩ | ⟨-, h2⟩
-            · rw [← Fin.natAdd_injective k n h1, ← Fin.castAdd_injective n k h2]
-              exact hw
-            · exact absurd h2 (castAdd_ne_natAdd w i)
-      · constructor
-        · intro h
-          exact absurd h (not_ext_adj_natAdd_natAdd G M i j)
-        · rintro (⟨e₀, -, heq⟩ | ⟨r, w, -, heq⟩)
-          · induction e₀ using Sym2.ind with | _ x y =>
-            change s(Fin.castAdd k x, Fin.castAdd k y) = s(Fin.natAdd n i, Fin.natAdd n j) at heq
-            rcases Sym2.eq_iff.1 heq with ⟨h1, -⟩ | ⟨h1, -⟩
-            · exact absurd h1 (castAdd_ne_natAdd x i)
-            · exact absurd h1 (castAdd_ne_natAdd x j)
-          · rcases Sym2.eq_iff.1 heq with ⟨-, h2⟩ | ⟨-, h2⟩
-            · exact absurd h2 (castAdd_ne_natAdd w j)
-            · exact absurd h2 (castAdd_ne_natAdd w i)
-    have hDisjOldNew : Disjoint oldEdges newEdges := by
-      rw [Finset.disjoint_left]
-      intro e' heOld heNew
-      simp only [oldEdges, Finset.mem_map, castEmb, Function.Embedding.coeFn_mk] at heOld
-      simp only [newEdges, newEdgesOf, Finset.mem_biUnion, Finset.mem_univ, true_and,
-        Finset.mem_image] at heNew
-      obtain ⟨e₀, -, rfl⟩ := heOld
-      obtain ⟨i, w, -, heq⟩ := heNew
-      induction e₀ using Sym2.ind with | _ x y =>
-      change s(Fin.natAdd n i, Fin.castAdd k w) = s(Fin.castAdd k x, Fin.castAdd k y) at heq
-      rcases Sym2.eq_iff.1 heq with ⟨h1, -⟩ | ⟨h1, -⟩
-      · exact castAdd_ne_natAdd x i h1.symm
-      · exact castAdd_ne_natAdd y i h1.symm
-    have hPairNew : ((Finset.univ : Finset (Fin k)) : Set (Fin k)).PairwiseDisjoint newEdgesOf := by
-      intro i _ j _ hij
-      show Disjoint (newEdgesOf i) (newEdgesOf j)
-      rw [Finset.disjoint_left]
-      intro e' hei hej
-      simp only [newEdgesOf, Finset.mem_image] at hei hej
-      obtain ⟨u, -, rfl⟩ := hei
-      obtain ⟨v, -, heq⟩ := hej
-      rcases Sym2.eq_iff.1 heq with ⟨h1, -⟩ | ⟨h1, -⟩
-      · exact hij (Fin.natAdd_injective k n h1).symm
-      · exact castAdd_ne_natAdd u j h1.symm
-    have hNewCard : ∀ i : Fin k, (newEdgesOf i).card = 2 * (M i).card := by
-      intro i
-      have hinj : Function.Injective (fun u : Fin n => s(Fin.natAdd n i, Fin.castAdd k u)) := by
-        intro u v huv
-        rcases Sym2.eq_iff.1 huv with ⟨-, h2⟩ | ⟨h1, -⟩
-        · exact Fin.castAdd_injective n k h2
-        · exact absurd h1.symm (castAdd_ne_natAdd v i)
-      rw [Finset.card_image_of_injective _ hinj,
-        card_edgeSupport_of_matching (hM i).1 (hM i).2.1]
-    rw [hEdgeEq, Finset.card_union_of_disjoint hDisjOldNew, Finset.card_map,
-      Finset.card_biUnion hPairNew]
-    calc G.edgeFinset.card + ∑ i : Fin k, (newEdgesOf i).card
-        = G.edgeFinset.card + ∑ i : Fin k, 2 * (M i).card := by
-          congr 1
-          exact Finset.sum_congr rfl (fun i _ => hNewCard i)
-      _ = G.edgeFinset.card + 2 * ∑ i : Fin k, (M i).card := by
-          rw [Finset.mul_sum]
-  exact ⟨hNewTri, hOldTri, hAdm', hCard⟩
+  exact ⟨hNewTri, hOldTri, hAdm', card_edgeFinset_inducedMatchingExtension G M hM⟩
 
 /-- Extremal lower bound `F_3(n + k) ≥ |E(G)| + 2 * ∑ |M_i|`. -/
 theorem F3_ge_of_induced_matchings {n k : ℕ}

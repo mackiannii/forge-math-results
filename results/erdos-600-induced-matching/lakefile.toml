@@ -31,5 +31,9 @@ name = "DisproofCriterion"
 leanOptions = { warningAsError = true }
 
 [[lean_lib]]
+name = "MultiApex"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
 name = "Solution"
 leanOptions = { warningAsError = true }

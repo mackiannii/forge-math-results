@@ -23,6 +23,13 @@ import Solution
 #print axioms Erdos600InducedMatching.induced_matching_disproves_part_ii
 #print axioms Erdos600InducedMatching.induced_matching_proportional_disproof
 #print axioms Erdos600InducedMatching.part_ii_implies_canonical_degree_bound
+#print axioms Erdos600InducedMatching.random_vertex_sampling_bound
+#print axioms Erdos600InducedMatching.multi_apex_extension_admissible_and_card
+#print axioms Erdos600InducedMatching.telescoping_ratio_identity
+#print axioms Erdos600InducedMatching.sublinear_cover_disproves_part_ii_r2
+#print axioms Erdos600InducedMatching.generalized_fixed_r_multi_apex_disproof
+#print axioms Erdos600InducedMatching.two_edge_triangle_replacement_bound
+#print axioms Erdos600InducedMatching.extremizer_multi_covered_triangles_bound
 EOF
 
 echo "[4/4] Running fresh independent kernel replay (lean4checker --fresh)..."

@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 
 /-!
@@ -96,6 +97,45 @@ noncomputable def inducedMatchingExtension {n k : ℕ} (G : SimpleGraph (Fin n))
 /-- `n` is a tail-density record order for `ρ_2`: `3 ≤ n` and `ρ m 2 ≤ ρ n 2` for all `m ≥ n`. -/
 def TailRecord (n : ℕ) : Prop :=
   3 ≤ n ∧ ∀ m ≥ n, ρ m 2 ≤ ρ n 2
+
+/-- Linear apex index `j.val * k + i.val : Fin (t * k)` for `(j, i) : Fin t × Fin k`. -/
+def apexIdx {t k : ℕ} (j : Fin t) (i : Fin k) : Fin (t * k) :=
+  ⟨j.val * k + i.val,
+    Nat.lt_of_lt_of_le (Nat.add_lt_add_left i.isLt (j.val * k))
+      (Nat.le_trans (Nat.le_of_eq (Nat.succ_mul j.val k).symm)
+        (Nat.mul_le_mul_right k (Nat.succ_le_of_lt j.isLt)))⟩
+
+/-- Multi-apex extension on `Fin (n + t * k)` adding `t * k` independent apices
+`Fin.natAdd n (apexIdx j i)` each joined to `edgeSupport (M i)`. -/
+noncomputable def multiApexExtension {n k : ℕ} (G : SimpleGraph (Fin n))
+    (M : Fin k → Finset (Sym2 (Fin n))) (t : ℕ) : SimpleGraph (Fin (n + t * k)) where
+  Adj a b :=
+    (∃ (u v : Fin n), a = Fin.castAdd (t * k) u ∧ b = Fin.castAdd (t * k) v ∧ G.Adj u v) ∨
+    (∃ (j : Fin t) (i : Fin k) (u : Fin n),
+      a = Fin.natAdd n (apexIdx j i) ∧ b = Fin.castAdd (t * k) u ∧ u ∈ edgeSupport (M i)) ∨
+    (∃ (j : Fin t) (i : Fin k) (u : Fin n),
+      a = Fin.castAdd (t * k) u ∧ b = Fin.natAdd n (apexIdx j i) ∧ u ∈ edgeSupport (M i))
+  symm _ _ h :=
+    h.elim (fun ⟨u, v, h1, h2, hadj⟩ => Or.inl ⟨v, u, h2, h1, hadj.symm⟩)
+      (fun h' => h'.elim
+        (fun ⟨j, i, u, h1, h2, hu⟩ => Or.inr (Or.inr ⟨j, i, u, h2, h1, hu⟩))
+        (fun ⟨j, i, u, h1, h2, hu⟩ => Or.inr (Or.inl ⟨j, i, u, h2, h1, hu⟩)))
+  loopless := ⟨fun _ h =>
+    h.elim (fun ⟨_, _, h1, h2, hadj⟩ => hadj.ne (Fin.castAdd_injective n (t * k) (h1.symm.trans h2)))
+      (fun h' => h'.elim
+        (fun ⟨j, i, u, h1, h2, _⟩ => Nat.not_le_of_gt u.isLt
+          ((Nat.le_add_right n (apexIdx j i).val).trans
+            (Nat.le_of_eq (congrArg Fin.val (h1.symm.trans h2)))))
+        (fun ⟨j, i, u, h1, h2, _⟩ => Nat.not_le_of_gt u.isLt
+          ((Nat.le_add_right n (apexIdx j i).val).trans
+            (Nat.le_of_eq (congrArg Fin.val (h2.symm.trans h1))))))⟩
+
+/-- Original triangles of `G` with at least `2` edges covered by `⋃ i, M i`. -/
+noncomputable def coveredTrianglesGe2 {n k : ℕ} (G : SimpleGraph (Fin n))
+    (M : Fin k → Finset (Sym2 (Fin n))) : Finset (Finset (Fin n)) :=
+  open Classical in
+  (G.cliqueFinset 3).filter (fun t =>
+    2 ≤ ((Finset.univ.biUnion M).filter (fun e => e ∈ t.sym2)).card)
 
 section Helpers
 
